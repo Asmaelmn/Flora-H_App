@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { Platform } from 'react-native';
 
 // Import screens
 import ProfileScreen from './screens/ProfileScreen';
@@ -51,33 +52,44 @@ export default function App() {
             backgroundColor: COLORS.white,
             borderTopWidth: 1,
             borderTopColor: '#E2E8F0',
-            height: 60,
-            paddingBottom: 8,
+            height: Platform.OS === 'ios' ? 88 : 65, // More space for iOS with notch
+            paddingBottom: Platform.OS === 'ios' ? 24 : 8, // Safe area padding
             paddingTop: 8,
+            position: 'absolute',
+            elevation: 8,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: -2 },
+            shadowOpacity: 0.1,
+            shadowRadius: 8,
           },
           tabBarLabelStyle: {
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: '600',
+            marginBottom: Platform.OS === 'ios' ? 0 : 4,
           },
           headerStyle: {
-            backgroundColor: COLORS.primary,
+            backgroundColor: COLORS.white,
+            elevation: 0,
+            shadowOpacity: 0,
+            borderBottomWidth: 1,
+            borderBottomColor: '#E2E8F0',
           },
-          headerTintColor: COLORS.white,
+          headerTintColor: COLORS.primary,
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 20,
+            color: COLORS.text,
           },
+          tabBarHideOnKeyboard: true, // Hide tab bar when keyboard is open
         })}
       >
         <Tab.Screen 
-          name="Profile" 
-          component={ProfileScreen}
-          options={{ title: 'My Profile' }}
-        />
-        <Tab.Screen 
           name="Home" 
           component={HomeScreen}
-          options={{ title: 'HealthHer' }}
+          options={{ 
+            title: 'HealthHer',
+            headerShown: false // Custom header in HomeScreen
+          }}
         />
         <Tab.Screen 
           name="Kit" 
@@ -87,12 +99,17 @@ export default function App() {
         <Tab.Screen 
           name="Results" 
           component={ResultsScreen}
-          options={{ title: 'My Results' }}
+          options={{ title: 'Results' }}
         />
         <Tab.Screen 
           name="Learn" 
           component={LearnScreen}
           options={{ title: 'Learn' }}
+        />
+        <Tab.Screen 
+          name="Profile" 
+          component={ProfileScreen}
+          options={{ title: 'Profile' }}
         />
       </Tab.Navigator>
     </NavigationContainer>

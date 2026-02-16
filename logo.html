@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>HealthHer Logo</title>
+</head>
+<body style="margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #F9F7F4;">
+    <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background circle -->
+        <circle cx="100" cy="100" r="90" fill="#8B7AB8" opacity="0.1"/>
+        
+        <!-- Main icon: Heart + Shield (protection + care) -->
+        <g transform="translate(100, 100)">
+            <!-- Shield outline -->
+            <path d="M 0,-50 L 30,-35 L 30,10 Q 30,40 0,55 Q -30,40 -30,10 L -30,-35 Z" 
+                  fill="none" 
+                  stroke="#8B7AB8" 
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            
+            <!-- Heart inside shield -->
+            <path d="M 0,-10 
+                     C -3,-20 -12,-23 -18,-18 
+                     C -24,-13 -24,-5 -18,2
+                     L 0,18
+                     L 18,2
+                     C 24,-5 24,-13 18,-18
+                     C 12,-23 3,-20 0,-10 Z" 
+                  fill="#E8B4B8"/>
+            
+            <!-- Checkmark overlay (early detection success) -->
+            <path d="M -8,0 L -2,8 L 12,-10" 
+                  fill="none" 
+                  stroke="#A8C9A3" 
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </g>
+        
+        <!-- App name below -->
+        <text x="100" y="175" 
+              font-family="system-ui, -apple-system, sans-serif" 
+              font-size="24" 
+              font-weight="700" 
+              fill="#8B7AB8" 
+              text-anchor="middle">HealthHer</text>
+    </svg>
+</body>
+</html>
