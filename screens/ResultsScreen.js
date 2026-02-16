@@ -253,34 +253,36 @@ export default function ResultsScreen() {
   );
 }
 
-// Biomarker Row Component
+// Biomarker Row Component - FIXED LAYOUT
 const BiomarkerRow = ({ label, value, normal, isNormal, showBar, currentValue, maxValue }) => (
   <View style={styles.biomarkerRow}>
-    <View style={styles.biomarkerInfo}>
-      <Text style={styles.biomarkerLabel}>{label}</Text>
+    <View style={styles.biomarkerMain}>
+      <View style={styles.biomarkerHeader}>
+        <Text style={styles.biomarkerLabel}>{label}</Text>
+        <View style={styles.biomarkerStatusIcon}>
+          {isNormal ? (
+            <Ionicons name="checkmark-circle" size={22} color={COLORS.success} />
+          ) : (
+            <Ionicons name="alert-circle" size={22} color={COLORS.warning} />
+          )}
+        </View>
+      </View>
       <View style={styles.biomarkerValues}>
         <Text style={[styles.biomarkerValue, !isNormal && styles.biomarkerValueAbnormal]}>
           {value}
         </Text>
         <Text style={styles.biomarkerNormal}>Normal: {normal}</Text>
       </View>
-    </View>
-    <View style={styles.biomarkerStatus}>
-      {isNormal ? (
-        <Ionicons name="checkmark-circle" size={24} color={COLORS.success} />
-      ) : (
-        <Ionicons name="alert-circle" size={24} color={COLORS.warning} />
+      {showBar && (
+        <View style={styles.biomarkerBar}>
+          <View style={[
+            styles.biomarkerBarFill, 
+            { width: `${Math.min((currentValue / maxValue) * 100, 100)}%` },
+            !isNormal && styles.biomarkerBarFillAbnormal
+          ]} />
+        </View>
       )}
     </View>
-    {showBar && (
-      <View style={styles.biomarkerBar}>
-        <View style={[
-          styles.biomarkerBarFill, 
-          { width: `${Math.min((currentValue / maxValue) * 100, 100)}%` },
-          !isNormal && styles.biomarkerBarFillAbnormal
-        ]} />
-      </View>
-    )}
   </View>
 );
 
@@ -499,41 +501,42 @@ const styles = StyleSheet.create({
   biomarkerRow: {
     backgroundColor: '#F8F9FA',
     borderRadius: 12,
-    padding: 12,
-    marginBottom: 8,
+    padding: 14,
+    marginBottom: 10,
   },
-  biomarkerInfo: {
+  biomarkerMain: {
+    flex: 1,
+  },
+  biomarkerHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: 8,
   },
   biomarkerLabel: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
     color: COLORS.text,
     flex: 1,
   },
+  biomarkerStatusIcon: {
+    marginLeft: 12,
+  },
   biomarkerValues: {
-    alignItems: 'flex-end',
+    marginBottom: 8,
   },
   biomarkerValue: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.success,
+    marginBottom: 2,
   },
   biomarkerValueAbnormal: {
     color: COLORS.warning,
   },
   biomarkerNormal: {
-    fontSize: 11,
+    fontSize: 12,
     color: COLORS.gray,
-    marginTop: 2,
-  },
-  biomarkerStatus: {
-    position: 'absolute',
-    right: 12,
-    top: 12,
   },
   biomarkerBar: {
     height: 6,
