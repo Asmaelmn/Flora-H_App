@@ -1,0 +1,100 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+
+// Import screens
+import ProfileScreen from './screens/ProfileScreen';
+import HomeScreen from './screens/HomeScreen';
+import KitScreen from './screens/KitScreen';
+import ResultsScreen from './screens/ResultsScreen';
+import LearnScreen from './screens/LearnScreen';
+
+const Tab = createBottomTabNavigator();
+
+// Color scheme
+const COLORS = {
+  primary: '#8B7AB8',
+  secondary: '#A8C9A3',
+  accent: '#E8B4B8',
+  background: '#F9F7F4',
+  white: '#FFFFFF',
+  text: '#2D3748',
+  gray: '#A0AEC0',
+};
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          tabBarIcon: ({ focused, color, size }) => {
+            let iconName;
+
+            if (route.name === 'Profile') {
+              iconName = focused ? 'person' : 'person-outline';
+            } else if (route.name === 'Home') {
+              iconName = focused ? 'home' : 'home-outline';
+            } else if (route.name === 'Kit') {
+              iconName = focused ? 'cube' : 'cube-outline';
+            } else if (route.name === 'Results') {
+              iconName = focused ? 'document-text' : 'document-text-outline';
+            } else if (route.name === 'Learn') {
+              iconName = focused ? 'book' : 'book-outline';
+            }
+
+            return <Ionicons name={iconName} size={size} color={color} />;
+          },
+          tabBarActiveTintColor: COLORS.primary,
+          tabBarInactiveTintColor: COLORS.gray,
+          tabBarStyle: {
+            backgroundColor: COLORS.white,
+            borderTopWidth: 1,
+            borderTopColor: '#E2E8F0',
+            height: 60,
+            paddingBottom: 8,
+            paddingTop: 8,
+          },
+          tabBarLabelStyle: {
+            fontSize: 12,
+            fontWeight: '600',
+          },
+          headerStyle: {
+            backgroundColor: COLORS.primary,
+          },
+          headerTintColor: COLORS.white,
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 20,
+          },
+        })}
+      >
+        <Tab.Screen 
+          name="Profile" 
+          component={ProfileScreen}
+          options={{ title: 'My Profile' }}
+        />
+        <Tab.Screen 
+          name="Home" 
+          component={HomeScreen}
+          options={{ title: 'HealthHer' }}
+        />
+        <Tab.Screen 
+          name="Kit" 
+          component={KitScreen}
+          options={{ title: 'My Kit' }}
+        />
+        <Tab.Screen 
+          name="Results" 
+          component={ResultsScreen}
+          options={{ title: 'My Results' }}
+        />
+        <Tab.Screen 
+          name="Learn" 
+          component={LearnScreen}
+          options={{ title: 'Learn' }}
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
