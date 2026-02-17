@@ -2,48 +2,99 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>HealthHer Logo</title>
+    <title>HealthHer Logo - HPV Awareness</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #F9F7F4;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .logo-container {
+            text-align: center;
+            padding: 40px;
+        }
+        .tagline {
+            color: #9B7BB3;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .hashtag {
+            background: #9B7BB3;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+            display: inline-block;
+        }
+    </style>
 </head>
-<body style="margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #F9F7F4;">
-    <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- Background circle -->
-        <circle cx="100" cy="100" r="90" fill="#8B7AB8" opacity="0.1"/>
+<body>
+    <div class="logo-container">
+        <!-- HPV Awareness Ribbon Logo -->
+        <svg width="280" height="160" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg">
+            <!-- Purple ribbon (HPV awareness color) -->
+            <g id="ribbon">
+                <!-- Left bow loop -->
+                <ellipse cx="70" cy="80" rx="35" ry="25" fill="#9B7BB3" opacity="0.9"/>
+                <ellipse cx="70" cy="80" rx="28" ry="18" fill="#B8A5C9"/>
+                
+                <!-- Right bow loop -->
+                <ellipse cx="210" cy="80" rx="35" ry="25" fill="#9B7BB3" opacity="0.9"/>
+                <ellipse cx="210" cy="80" rx="28" ry="18" fill="#B8A5C9"/>
+                
+                <!-- Center knot -->
+                <circle cx="140" cy="80" r="20" fill="#9B7BB3"/>
+                <circle cx="140" cy="80" r="14" fill="#B8A5C9"/>
+                
+                <!-- Ribbon tails -->
+                <path d="M 130 90 Q 120 110, 110 130 L 100 125 Q 112 105, 125 92 Z" fill="#9B7BB3"/>
+                <path d="M 150 90 Q 160 110, 170 130 L 180 125 Q 168 105, 155 92 Z" fill="#9B7BB3"/>
+                
+                <!-- Highlights for 3D effect -->
+                <ellipse cx="75" cy="75" rx="12" ry="8" fill="white" opacity="0.3"/>
+                <ellipse cx="205" cy="75" rx="12" ry="8" fill="white" opacity="0.3"/>
+            </g>
+        </svg>
         
-        <!-- Main icon: Heart + Shield (protection + care) -->
-        <g transform="translate(100, 100)">
-            <!-- Shield outline -->
-            <path d="M 0,-50 L 30,-35 L 30,10 Q 30,40 0,55 Q -30,40 -30,10 L -30,-35 Z" 
-                  fill="none" 
-                  stroke="#8B7AB8" 
-                  stroke-width="4"
-                  stroke-linejoin="round"/>
+        <!-- Text -->
+        <div class="tagline">
+            Protect Yourself<br/>
+            & loved ones.
+        </div>
+        <div class="hashtag">#checkHPV</div>
+    </div>
+    
+    <!-- App Icon Version (Square) -->
+    <div style="margin-top: 60px; text-align: center;">
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">App Icon (512x512)</p>
+        <svg width="200" height="200" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rounded square background -->
+            <rect width="512" height="512" rx="100" fill="#9B7BB3"/>
             
-            <!-- Heart inside shield -->
-            <path d="M 0,-10 
-                     C -3,-20 -12,-23 -18,-18 
-                     C -24,-13 -24,-5 -18,2
-                     L 0,18
-                     L 18,2
-                     C 24,-5 24,-13 18,-18
-                     C 12,-23 3,-20 0,-10 Z" 
-                  fill="#E8B4B8"/>
+            <!-- Centered ribbon icon (simplified) -->
+            <g transform="translate(256, 256)">
+                <!-- Ribbon awareness loop -->
+                <path d="M -60,-80 Q -80,-40 -60,0 L -50,0 Q -65,-40 -50,-80 Z" fill="white" opacity="0.95"/>
+                <path d="M 60,-80 Q 80,-40 60,0 L 50,0 Q 65,-40 50,-80 Z" fill="white" opacity="0.95"/>
+                <path d="M -50,0 Q -60,40 -40,80 L -30,75 Q -45,40 -40,0 Z" fill="white" opacity="0.95"/>
+                <path d="M 50,0 Q 60,40 40,80 L 30,75 Q 45,40 40,0 Z" fill="white" opacity="0.95"/>
+                
+                <!-- Center cross/overlay -->
+                <rect x="-8" y="-90" width="16" height="180" rx="8" fill="white"/>
+            </g>
             
-            <!-- Checkmark overlay (early detection success) -->
-            <path d="M -8,0 L -2,8 L 12,-10" 
-                  fill="none" 
-                  stroke="#A8C9A3" 
-                  stroke-width="3.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"/>
-        </g>
-        
-        <!-- App name below -->
-        <text x="100" y="175" 
-              font-family="system-ui, -apple-system, sans-serif" 
-              font-size="24" 
-              font-weight="700" 
-              fill="#8B7AB8" 
-              text-anchor="middle">HealthHer</text>
-    </svg>
+            <!-- App name -->
+            <text x="256" y="440" font-family="system-ui" font-size="48" font-weight="700" 
+                  fill="white" text-anchor="middle">HealthHer</text>
+        </svg>
+    </div>
 </body>
 </html>

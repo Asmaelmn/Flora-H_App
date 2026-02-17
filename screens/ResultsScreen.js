@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  TouchableOpacity 
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, testHistory, currentKit } from '../data/mockData';
+import { useState } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
+import { COLORS, currentKit, testHistory } from '../data/mockData';
 
 export default function ResultsScreen() {
   const [expandedResult, setExpandedResult] = useState(null);

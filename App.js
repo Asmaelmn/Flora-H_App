@@ -13,7 +13,6 @@ import LearnScreen from './screens/LearnScreen';
 
 const Tab = createBottomTabNavigator();
 
-// Color scheme
 const COLORS = {
   primary: '#8B7AB8',
   secondary: '#A8C9A3',
@@ -34,9 +33,9 @@ export default function App() {
 
             if (route.name === 'Profile') {
               iconName = focused ? 'person' : 'person-outline';
-            } else if (route.name === 'Home') {
+            } else if (route.name === 'HealthHer') {
               iconName = focused ? 'home' : 'home-outline';
-            } else if (route.name === 'Kit') {
+            } else if (route.name === 'My Kit') {
               iconName = focused ? 'cube' : 'cube-outline';
             } else if (route.name === 'Results') {
               iconName = focused ? 'document-text' : 'document-text-outline';
@@ -52,8 +51,8 @@ export default function App() {
             backgroundColor: COLORS.white,
             borderTopWidth: 1,
             borderTopColor: '#E2E8F0',
-            height: Platform.OS === 'ios' ? 88 : 65, // More space for iOS with notch
-            paddingBottom: Platform.OS === 'ios' ? 24 : 8, // Safe area padding
+            height: Platform.OS === 'ios' ? 88 : 65,
+            paddingBottom: Platform.OS === 'ios' ? 24 : 8,
             paddingTop: 8,
             position: 'absolute',
             elevation: 8,
@@ -71,28 +70,22 @@ export default function App() {
             backgroundColor: COLORS.white,
             elevation: 0,
             shadowOpacity: 0,
-            borderBottomWidth: 1,
-            borderBottomColor: '#E2E8F0',
           },
-          headerTintColor: COLORS.primary,
+          headerTintColor: COLORS.text,
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 20,
-            color: COLORS.text,
           },
-          tabBarHideOnKeyboard: true, // Hide tab bar when keyboard is open
+          tabBarHideOnKeyboard: true,
         })}
       >
         <Tab.Screen 
-          name="Home" 
+          name="HealthHer" 
           component={HomeScreen}
-          options={{ 
-            title: 'HealthHer',
-            headerShown: false // Custom header in HomeScreen
-          }}
+          options={{ title: 'HealthHer' }}
         />
         <Tab.Screen 
-          name="Kit" 
+          name="My Kit" 
           component={KitScreen}
           options={{ title: 'My Kit' }}
         />

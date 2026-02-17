@@ -4,230 +4,205 @@ import {
   Text, 
   StyleSheet, 
   ScrollView, 
-  TouchableOpacity,
-  Platform,
-  StatusBar
+  TouchableOpacity
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, userProfile } from '../data/mockData';
 
 export default function ProfileScreen() {
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
-      
-      {/* Custom Header */}
-      <View style={styles.customHeader}>
-        <Text style={styles.headerTitle}>My Profile</Text>
-        <TouchableOpacity style={styles.settingsButton}>
-          <Ionicons name="settings-outline" size={24} color={COLORS.text} />
-        </TouchableOpacity>
+    <ScrollView 
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* Personal Information */}
+      <View style={styles.section}>
+        <View style={styles.userInfoCard}>
+          <View style={styles.avatarCircle}>
+            <Ionicons name="person" size={40} color={COLORS.white} />
+          </View>
+          <View style={styles.userInfo}>
+            <Text style={styles.userName}>{userProfile.name}</Text>
+            <Text style={styles.userAge}>Age {userProfile.age} • {userProfile.location}</Text>
+          </View>
+        </View>
       </View>
 
-      <ScrollView 
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header Card */}
-        <View style={styles.headerCard}>
-          <View style={styles.avatarContainer}>
-            <View style={styles.avatarCircle}>
-              <Ionicons name="person" size={48} color={COLORS.white} />
-            </View>
-          </View>
-          <Text style={styles.userName}>{userProfile.name}</Text>
-          <Text style={styles.userAge}>Age: {userProfile.age}</Text>
+      {/* Contact Information */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Contact Information</Text>
+        <View style={styles.card}>
+          <InfoRow icon="mail" label="Email" value={userProfile.email} />
+          <InfoRow icon="call" label="Phone" value={userProfile.phone} />
+          <InfoRow icon="location" label="Address" value={userProfile.address} multiline />
         </View>
+      </View>
 
-        {/* Personal Information */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Personal Information</Text>
-          <View style={styles.card}>
-            <InfoRow icon="mail" label="Email" value={userProfile.email} />
-            <InfoRow icon="call" label="Phone" value={userProfile.phone} />
-            <InfoRow icon="location" label="Address" value={userProfile.address} multiline />
-          </View>
+      {/* Lab Information */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Lab Details</Text>
+        <View style={styles.card}>
+          <InfoRow icon="medkit" label="Lab Name" value={userProfile.labName} />
+          <InfoRow icon="navigate" label="Lab Address" value={userProfile.labAddress} multiline />
         </View>
+      </View>
 
-        {/* Lab Information */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Lab Details</Text>
-          <View style={styles.card}>
-            <InfoRow icon="medkit" label="Lab Name" value={userProfile.labName} />
-            <InfoRow icon="navigate" label="Lab Address" value={userProfile.labAddress} multiline />
-          </View>
-        </View>
-
-        {/* Health Profile - FIXED */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Health Profile</Text>
-          <View style={styles.card}>
-            {/* Family History */}
-            <View style={styles.healthItem}>
-              <View style={styles.healthHeader}>
-                <Ionicons name="people" size={20} color={COLORS.primary} />
-                <Text style={styles.healthLabel}>Family History</Text>
-              </View>
-              <View style={styles.healthContent}>
-                <Text style={styles.healthStatus}>
-                  {userProfile.riskFactors.familyHistory.hasFamilyHistory ? '⚠️ Yes' : '✓ No'}
-                </Text>
-                {userProfile.riskFactors.familyHistory.hasFamilyHistory && (
-                  <>
-                    <Text style={styles.healthDetail}>
-                      {userProfile.riskFactors.familyHistory.details}
-                    </Text>
-                    <View style={styles.relativesContainer}>
-                      {userProfile.riskFactors.familyHistory.relativesAffected.map((relative, index) => (
-                        <View key={index} style={styles.relativeBadge}>
-                          <Text style={styles.relativeBadgeText}>{relative}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  </>
-                )}
-              </View>
+      {/* Health Profile */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Health Profile</Text>
+        <View style={styles.card}>
+          {/* Family History */}
+          <View style={styles.healthItem}>
+            <View style={styles.healthHeader}>
+              <Ionicons name="people" size={20} color={COLORS.primary} />
+              <Text style={styles.healthLabel}>Family History</Text>
             </View>
-
-            <View style={styles.divider} />
-
-            {/* Current Symptoms */}
-            <View style={styles.healthItem}>
-              <View style={styles.healthHeader}>
-                <Ionicons name="fitness" size={20} color={COLORS.accent} />
-                <Text style={styles.healthLabel}>Current Symptoms</Text>
-              </View>
-              <View style={styles.healthContent}>
-                {userProfile.riskFactors.symptoms.current.length > 0 ? (
-                  <>
-                    <Text style={styles.healthStatus}>
-                      {userProfile.riskFactors.symptoms.severity} severity
-                    </Text>
-                    <View style={styles.symptomsContainer}>
-                      {userProfile.riskFactors.symptoms.current.map((symptom, index) => (
-                        <View key={index} style={styles.symptomBadge}>
-                          <Text style={styles.symptomBadgeText}>• {symptom}</Text>
-                        </View>
-                      ))}
-                    </View>
-                    <Text style={styles.healthDetail}>
-                      Duration: {userProfile.riskFactors.symptoms.duration}
-                    </Text>
-                  </>
-                ) : (
-                  <Text style={styles.healthStatus}>✓ None reported</Text>
-                )}
-              </View>
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Lifestyle Factors */}
-            <View style={styles.healthItem}>
-              <View style={styles.healthHeader}>
-                <Ionicons name="heart" size={20} color={COLORS.secondary} />
-                <Text style={styles.healthLabel}>Lifestyle</Text>
-              </View>
-              <View style={styles.healthContent}>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Smoking:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {userProfile.riskFactors.lifestyle.smoking}
-                  </Text>
-                </View>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Alcohol:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {userProfile.riskFactors.lifestyle.alcohol}
-                  </Text>
-                </View>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Exercise:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {userProfile.riskFactors.lifestyle.exercise}
-                  </Text>
-                </View>
-              </View>
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Previous Screening - FIXED */}
-            <View style={styles.healthItem}>
-              <View style={styles.healthHeader}>
-                <Ionicons name="document-text" size={20} color={COLORS.primary} />
-                <Text style={styles.healthLabel}>Previous Screening</Text>
-              </View>
-              <View style={styles.healthContent}>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Last Test:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {new Date(userProfile.riskFactors.previousScreening.lastDate).toLocaleDateString('en-US', {
-                      month: 'short',
-                      year: 'numeric'
-                    })}
-                  </Text>
-                </View>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Result:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {userProfile.riskFactors.previousScreening.result}
-                  </Text>
-                </View>
-                <View style={styles.lifestyleRow}>
-                  <Text style={styles.lifestyleLabel}>Frequency:</Text>
-                  <Text style={styles.lifestyleValue}>
-                    {userProfile.riskFactors.previousScreening.frequency}
-                  </Text>
-                </View>
-              </View>
-            </View>
-
-            <View style={styles.divider} />
-
-            {/* Overall Risk Score */}
-            <View style={styles.riskScoreCard}>
-              <Text style={styles.riskScoreLabel}>Overall Risk Assessment</Text>
-              <Text style={[
-                styles.riskScoreValue,
-                userProfile.riskFactors.riskScore === 'Low' && { color: COLORS.success },
-                userProfile.riskFactors.riskScore === 'Moderate' && { color: COLORS.warning },
-                userProfile.riskFactors.riskScore === 'High' && { color: COLORS.danger },
-              ]}>
-                {userProfile.riskFactors.riskScore} Risk
+            <View style={styles.healthContent}>
+              <Text style={styles.healthStatus}>
+                {userProfile.riskFactors.familyHistory.hasFamilyHistory ? '⚠️ Yes' : '✓ No'}
               </Text>
+              {userProfile.riskFactors.familyHistory.hasFamilyHistory && (
+                <>
+                  <Text style={styles.healthDetail}>
+                    {userProfile.riskFactors.familyHistory.details}
+                  </Text>
+                  <View style={styles.relativesContainer}>
+                    {userProfile.riskFactors.familyHistory.relativesAffected.map((relative, index) => (
+                      <View key={index} style={styles.relativeBadge}>
+                        <Text style={styles.relativeBadgeText}>{relative}</Text>
+                      </View>
+                    ))}
+                  </View>
+                </>
+              )}
             </View>
           </View>
-        </View>
 
-        {/* Next Screening */}
-        <View style={styles.section}>
-          <View style={styles.nextScreeningCard}>
-            <Ionicons name="calendar" size={32} color={COLORS.white} />
-            <Text style={styles.nextScreeningLabel}>Next Screening Due</Text>
-            <Text style={styles.nextScreeningDate}>
-              {new Date(userProfile.nextScreeningDate).toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-              })}
+          <View style={styles.divider} />
+
+          {/* Current Symptoms */}
+          <View style={styles.healthItem}>
+            <View style={styles.healthHeader}>
+              <Ionicons name="fitness" size={20} color={COLORS.accent} />
+              <Text style={styles.healthLabel}>Current Symptoms</Text>
+            </View>
+            <View style={styles.healthContent}>
+              {userProfile.riskFactors.symptoms.current.length > 0 ? (
+                <>
+                  <Text style={styles.healthStatus}>
+                    {userProfile.riskFactors.symptoms.severity} severity
+                  </Text>
+                  <View style={styles.symptomsContainer}>
+                    {userProfile.riskFactors.symptoms.current.map((symptom, index) => (
+                      <Text key={index} style={styles.symptomText}>• {symptom}</Text>
+                    ))}
+                  </View>
+                  <Text style={styles.healthDetail}>
+                    Duration: {userProfile.riskFactors.symptoms.duration}
+                  </Text>
+                </>
+              ) : (
+                <Text style={styles.healthStatus}>✓ None reported</Text>
+              )}
+            </View>
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Lifestyle */}
+          <View style={styles.healthItem}>
+            <View style={styles.healthHeader}>
+              <Ionicons name="heart" size={20} color={COLORS.secondary} />
+              <Text style={styles.healthLabel}>Lifestyle</Text>
+            </View>
+            <View style={styles.healthContent}>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Smoking:</Text>
+                <Text style={styles.lifestyleValue}>{userProfile.riskFactors.lifestyle.smoking}</Text>
+              </View>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Alcohol:</Text>
+                <Text style={styles.lifestyleValue}>{userProfile.riskFactors.lifestyle.alcohol}</Text>
+              </View>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Exercise:</Text>
+                <Text style={styles.lifestyleValue}>{userProfile.riskFactors.lifestyle.exercise}</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Previous Screening */}
+          <View style={styles.healthItem}>
+            <View style={styles.healthHeader}>
+              <Ionicons name="document-text" size={20} color={COLORS.primary} />
+              <Text style={styles.healthLabel}>Previous Screening</Text>
+            </View>
+            <View style={styles.healthContent}>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Last Test:</Text>
+                <Text style={styles.lifestyleValue}>
+                  {new Date(userProfile.riskFactors.previousScreening.lastDate).toLocaleDateString('en-US', {
+                    month: 'short',
+                    year: 'numeric'
+                  })}
+                </Text>
+              </View>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Result:</Text>
+                <Text style={styles.lifestyleValue}>{userProfile.riskFactors.previousScreening.result}</Text>
+              </View>
+              <View style={styles.lifestyleRow}>
+                <Text style={styles.lifestyleLabel}>Frequency:</Text>
+                <Text style={styles.lifestyleValue}>{userProfile.riskFactors.previousScreening.frequency}</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.divider} />
+
+          {/* Risk Score */}
+          <View style={styles.riskScoreCard}>
+            <Text style={styles.riskScoreLabel}>Overall Risk Assessment</Text>
+            <Text style={[
+              styles.riskScoreValue,
+              userProfile.riskFactors.riskScore === 'Low' && { color: COLORS.success },
+              userProfile.riskFactors.riskScore === 'Moderate' && { color: COLORS.warning },
+              userProfile.riskFactors.riskScore === 'High' && { color: COLORS.danger },
+            ]}>
+              {userProfile.riskFactors.riskScore} Risk
             </Text>
           </View>
         </View>
+      </View>
 
-        {/* Action Buttons */}
-        <View style={styles.section}>
-          <TouchableOpacity style={styles.editButton}>
-            <Ionicons name="create-outline" size={20} color={COLORS.white} />
-            <Text style={styles.editButtonText}>Edit Profile</Text>
-          </TouchableOpacity>
+      {/* Next Screening */}
+      <View style={styles.section}>
+        <View style={styles.nextScreeningCard}>
+          <Ionicons name="calendar" size={32} color={COLORS.white} />
+          <Text style={styles.nextScreeningLabel}>Next Screening Due</Text>
+          <Text style={styles.nextScreeningDate}>
+            {new Date(userProfile.nextScreeningDate).toLocaleDateString('en-US', {
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric'
+            })}
+          </Text>
         </View>
+      </View>
 
-        {/* Bottom Padding for tab bar */}
-        <View style={styles.bottomPadding} />
-      </ScrollView>
-    </View>
+      {/* Edit Button */}
+      <View style={styles.section}>
+        <TouchableOpacity style={styles.editButton}>
+          <Ionicons name="create-outline" size={20} color={COLORS.white} />
+          <Text style={styles.editButtonText}>Edit Profile</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.bottomPadding} />
+    </ScrollView>
   );
 }
 
@@ -245,67 +220,48 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
-  },
-  customHeader: {
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'ios' ? 50 : 16,
-    paddingBottom: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: COLORS.text,
-  },
-  settingsButton: {
-    padding: 8,
-  },
-  scrollView: {
-    flex: 1,
   },
   scrollContent: {
     paddingBottom: 100,
+    paddingTop: 16,
   },
-  headerCard: {
+  section: {
+    paddingHorizontal: 16,
+    marginBottom: 20,
+  },
+  userInfoCard: {
+    flexDirection: 'row',
     backgroundColor: COLORS.white,
-    padding: 32,
+    borderRadius: 16,
+    padding: 16,
     alignItems: 'center',
-  },
-  avatarContainer: {
-    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
   },
   avatarCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     backgroundColor: COLORS.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 5,
+    marginRight: 16,
+  },
+  userInfo: {
+    flex: 1,
   },
   userName: {
-    fontSize: 28,
+    fontSize: 22,
     fontWeight: 'bold',
     color: COLORS.text,
     marginBottom: 4,
   },
   userAge: {
-    fontSize: 16,
+    fontSize: 14,
     color: COLORS.gray,
-  },
-  section: {
-    paddingHorizontal: 16,
-    marginTop: 24,
   },
   sectionTitle: {
     fontSize: 18,
@@ -340,7 +296,6 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     fontWeight: '600',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   infoValue: {
     fontSize: 15,
@@ -398,13 +353,11 @@ const styles = StyleSheet.create({
   symptomsContainer: {
     marginTop: 4,
   },
-  symptomBadge: {
-    marginBottom: 4,
-  },
-  symptomBadgeText: {
+  symptomText: {
     fontSize: 13,
     color: COLORS.text,
     lineHeight: 20,
+    marginBottom: 4,
   },
   lifestyleRow: {
     flexDirection: 'row',
@@ -432,15 +385,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
   },
   riskScoreLabel: {
     fontSize: 14,
     fontWeight: '600',
     color: COLORS.text,
+    flex: 1,
+    marginRight: 12,
   },
   riskScoreValue: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
+    flexShrink: 0,
   },
   nextScreeningCard: {
     backgroundColor: COLORS.primary,
@@ -472,7 +429,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 16,
     borderRadius: 16,
-    marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
