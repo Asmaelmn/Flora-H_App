@@ -1,7 +1,5 @@
-// Mock data for HealthHer app - Swedish profile with HPV testing
-
 export const COLORS = {
-  primary: '#9B7BB3', // HPV awareness purple/lavender
+  primary: '#8B7AB8',
   secondary: '#A8C9A3',
   accent: '#E8B4B8',
   background: '#F9F7F4',
@@ -23,11 +21,11 @@ export const userProfile = {
   location: 'Stockholm, Sweden',
   labName: 'Karolinska Lab',
   labAddress: 'Solnavägen 1\n171 76 Solna',
-  
+  // More detailed and impactful health profile
   riskFactors: {
     familyHistory: {
       hasFamilyHistory: true,
-      details: 'Mother diagnosed with cervical cancer at age 52',
+      details: 'Mother diagnosed with breast cancer at age 52',
       relativesAffected: ['Mother', 'Maternal Aunt']
     },
     age: 34,
@@ -43,87 +41,96 @@ export const userProfile = {
     },
     previousScreening: {
       lastDate: '2023-08-15',
-      result: 'HPV Negative',
-      frequency: 'Every 3 years'
+      result: 'Normal',
+      frequency: 'Annual'
     },
-    riskScore: 'Moderate',
+    riskScore: 'Moderate', // Low, Moderate, High
   },
-  nextScreeningDate: '2026-08-15',
-  language: 'en',
+  nextScreeningDate: '2026-05-15',
+  language: 'en', // en, fr, es, ar, zh
 };
 
 export const currentKit = {
-  id: 'KIT-SE-2026-001234',
-  status: 'processing',
+  id: 'KIT-2026-001234',
+  status: 'processing', // not_registered, registered, collected, shipped, processing, completed
   registeredDate: '2026-02-10',
   collectedDate: '2026-02-12',
   shippedDate: '2026-02-13',
   receivedByLabDate: '2026-02-14',
   estimatedResultsDate: '2026-02-20',
-  type: 'HPV DNA Screening',
-  testsIncluded: ['High-risk HPV DNA', 'HPV 16/18 genotyping'],
-  trackingNumber: 'POSTNORD-9876543210',
+  type: 'Comprehensive Panel',
+  testsIncluded: ['Cervical', 'Ovarian', 'Endometrial'],
+  trackingNumber: 'USPS-9876543210',
 };
 
 export const trackingSteps = [
-  { id: 1, label: 'Kit Registered', status: 'completed', date: '2026-02-10', time: '09:23' },
-  { id: 2, label: 'Sample Collected', status: 'completed', date: '2026-02-12', time: '14:15' },
-  { id: 3, label: 'Shipped to Lab', status: 'completed', date: '2026-02-13', time: '10:47' },
-  { id: 4, label: 'Lab Processing', status: 'active', date: '2026-02-14', time: '08:30' },
+  { id: 1, label: 'Kit Registered', status: 'completed', date: '2026-02-10', time: '09:23 AM' },
+  { id: 2, label: 'Sample Collected', status: 'completed', date: '2026-02-12', time: '02:15 PM' },
+  { id: 3, label: 'Shipped to Lab', status: 'completed', date: '2026-02-13', time: '10:47 AM' },
+  { id: 4, label: 'Lab Processing', status: 'active', date: '2026-02-14', time: '08:30 AM' },
   { id: 5, label: 'Results Ready', status: 'pending', date: 'Est. Feb 20', time: '' },
 ];
 
-// HPV-focused test results
+// More detailed test results with biomarker data
 export const testHistory = [
   {
     id: 1,
-    date: '2023-08-15',
-    type: 'HPV DNA Screening',
-    result: 'Negative',
+    date: '2025-08-15',
+    type: 'Comprehensive Screening',
+    result: 'Normal',
     status: 'completed',
-    summary: 'No high-risk HPV DNA detected. Continue regular screening as recommended.',
+    summary: 'All biomarkers within normal range. Continue regular screening schedule.',
     detailedResults: {
-      hpv: {
-        highRisk: { value: 'Negative', normal: 'Negative', unit: '' },
-        hpv16: { value: 'Negative', normal: 'Negative', unit: '' },
-        hpv18: { value: 'Negative', normal: 'Negative', unit: '' },
-        otherHrTypes: { value: 'Negative', normal: 'Negative', unit: '' },
+      cervical: {
+        hpv: { value: 'Negative', normal: 'Negative', unit: '' },
+        cytology: { value: 'Normal', normal: 'Normal', unit: '' },
+        riskScore: 'Low'
+      },
+      ovarian: {
+        ca125: { value: 18, normal: '<35', unit: 'U/mL' },
+        he4: { value: 42, normal: '<70', unit: 'pmol/L' },
+        riskScore: 'Low'
+      },
+      endometrial: {
+        thickness: { value: 6, normal: '<11', unit: 'mm' },
+        biomarkers: { value: 'Normal', normal: 'Normal', unit: '' },
         riskScore: 'Low'
       }
     }
   },
   {
     id: 2,
-    date: '2020-08-10',
-    type: 'HPV DNA Screening',
-    result: 'Negative',
+    date: '2025-02-10',
+    type: 'Ovarian & Endometrial Screening',
+    result: 'Normal',
     status: 'completed',
-    summary: 'No high-risk HPV detected. Next screening in 3 years.',
+    summary: 'No concerning markers detected. Next screening in 6 months.',
     detailedResults: {
-      hpv: {
-        highRisk: { value: 'Negative', normal: 'Negative', unit: '' },
-        hpv16: { value: 'Negative', normal: 'Negative', unit: '' },
-        hpv18: { value: 'Negative', normal: 'Negative', unit: '' },
-        otherHrTypes: { value: 'Negative', normal: 'Negative', unit: '' },
+      ovarian: {
+        ca125: { value: 22, normal: '<35', unit: 'U/mL' },
+        he4: { value: 48, normal: '<70', unit: 'pmol/L' },
+        riskScore: 'Low'
+      },
+      endometrial: {
+        thickness: { value: 7, normal: '<11', unit: 'mm' },
+        biomarkers: { value: 'Normal', normal: 'Normal', unit: '' },
         riskScore: 'Low'
       }
     }
   },
   {
     id: 3,
-    date: '2017-07-22',
-    type: 'HPV DNA Screening',
-    result: 'Positive - Follow-up',
+    date: '2024-08-20',
+    type: 'Cervical Screening',
+    result: 'Needs Follow-up',
     status: 'completed',
-    summary: 'HPV 16 detected. Follow-up cytology performed - no abnormalities found. Cleared after 12 months.',
+    summary: 'HPV positive detected. Follow-up colposcopy performed - no abnormalities found.',
     detailedResults: {
-      hpv: {
-        highRisk: { value: 'Positive', normal: 'Negative', unit: '' },
-        hpv16: { value: 'Positive (Type 16)', normal: 'Negative', unit: '' },
-        hpv18: { value: 'Negative', normal: 'Negative', unit: '' },
-        otherHrTypes: { value: 'Negative', normal: 'Negative', unit: '' },
+      cervical: {
+        hpv: { value: 'Positive (Type 16)', normal: 'Negative', unit: '' },
+        cytology: { value: 'ASCUS', normal: 'Normal', unit: '' },
         riskScore: 'Moderate',
-        followUp: 'Follow-up cytology: Normal. Repeat test at 12 months: Negative.'
+        followUp: 'Completed - Colposcopy normal'
       }
     }
   }
@@ -132,61 +139,61 @@ export const testHistory = [
 export const educationContent = [
   {
     id: 1,
-    title: 'Understanding HPV and Cervical Cancer',
-    category: 'HPV',
+    title: 'Understanding Cervical Cancer Screening',
+    category: 'Cervical',
     duration: '3 min',
-    thumbnail: '🦠',
-    description: 'Learn about HPV, how it causes cervical cancer, and why screening saves lives.',
+    thumbnail: '🔬',
+    description: 'Learn how early detection saves lives and what to expect from your results.',
     views: '2.3K',
     featured: true
   },
   {
     id: 2,
-    title: 'HPV DNA Testing Explained',
-    category: 'Testing',
+    title: 'Ovarian Cancer: Know Your Risk',
+    category: 'Ovarian',
     duration: '4 min',
-    thumbnail: '🔬',
-    description: 'How menstrual blood HPV testing works and what your results mean.',
+    thumbnail: '📊',
+    description: 'Understanding risk factors and when to seek additional screening.',
     views: '1.8K',
     featured: true
   },
   {
     id: 3,
-    title: 'Myths About HPV Screening',
+    title: 'Myths About Cancer Screening',
     category: 'General',
     duration: '2 min',
     thumbnail: '💡',
-    description: 'Debunking common misconceptions about HPV and cervical cancer screening.',
+    description: 'Debunking common misconceptions about cancer screening.',
     views: '3.1K',
     featured: false
   },
   {
     id: 4,
-    title: 'How to Use Your Menstrual Kit',
+    title: 'How to Use Your Home Kit',
     category: 'How-To',
     duration: '5 min',
     thumbnail: '📦',
-    description: 'Step-by-step guide for menstrual blood sample collection at home.',
+    description: 'Step-by-step video guide for sample collection at home.',
     views: '5.2K',
     featured: true
   },
   {
     id: 5,
-    title: 'Reading Your HPV Test Results',
+    title: 'Reading Your Results',
     category: 'Results',
     duration: '3 min',
     thumbnail: '📋',
-    description: 'Understanding HPV DNA test results and next steps for your health.',
+    description: 'What your results mean and next steps for your health.',
     views: '1.5K',
     featured: false
   },
   {
     id: 6,
-    title: 'HPV Vaccination & Screening',
-    category: 'Prevention',
+    title: 'Endometrial Cancer Awareness',
+    category: 'Endometrial',
     duration: '4 min',
-    thumbnail: '💉',
-    description: 'How vaccination and screening work together to prevent cervical cancer.',
+    thumbnail: '🎗️',
+    description: 'Signs, symptoms, and importance of early detection.',
     views: '1.2K',
     featured: false
   },
@@ -194,24 +201,24 @@ export const educationContent = [
 
 export const faqs = [
   {
-    question: 'How accurate is menstrual blood HPV testing?',
-    answer: 'Menstrual blood HPV testing targets the same high-risk HPV types as standard cervical screening. Studies show comparable accuracy to traditional methods, with HPV DNA being detectable in menstrual blood as infected cells shed into vaginal and menstrual fluid.',
+    question: 'How accurate is the home screening kit?',
+    answer: 'Our screening kit uses the same laboratory-grade technology as clinical settings, with 95%+ accuracy for detecting cancer biomarkers. All samples are analyzed by CLIA-certified medical laboratories with board-certified pathologists reviewing results.',
   },
   {
-    question: 'How long does it take to get HPV test results?',
-    answer: 'Typically 5-7 business days from when your sample arrives at the lab. You\'ll receive push notifications and email alerts as soon as results are ready.',
+    question: 'How long does it take to get results?',
+    answer: 'Typically 5-7 business days from when your sample arrives at the lab. You\'ll receive push notifications and email alerts as soon as results are ready. You can track your sample status in real-time on the Home screen.',
   },
   {
-    question: 'What if my HPV test is positive?',
-    answer: 'A positive high-risk HPV result means you have an HPV infection that could lead to cervical changes. Most HPV infections clear naturally. If positive, you\'ll receive clear guidance on follow-up testing or cytology as needed.',
+    question: 'What if my results show something concerning?',
+    answer: 'You\'ll receive clear next steps with your results. If follow-up is needed, our health navigators will help you schedule appointments with specialists in your area. We can also facilitate telemedicine consultations within 24-48 hours.',
   },
   {
     question: 'Is my data private and secure?',
-    answer: 'Absolutely. We comply with GDPR and Swedish healthcare data regulations. All data is encrypted with 256-bit encryption, and your health information is never shared without your explicit consent.',
+    answer: 'Absolutely. We use HIPAA-compliant 256-bit encryption for all data transmission and storage. Your health data is never shared with third parties without your explicit written consent. You have full control over who can access your results.',
   },
   {
-    question: 'How often should I screen for HPV?',
-    answer: 'Swedish guidelines recommend HPV screening every 3 years for women aged 30-64. Your personalized screening schedule may vary based on your age, previous results, and risk factors.',
+    question: 'What happens if I need to cancel or reschedule my kit?',
+    answer: 'You can cancel or request a new kit anytime through the app. Unused kits have a 12-month shelf life. Contact our support team for assistance.',
   },
 ];
 
@@ -219,7 +226,7 @@ export const samplingSteps = [
   {
     step: 1,
     title: 'Wash Your Hands',
-    description: 'Clean your hands thoroughly with soap and water for at least 20 seconds. Dry completely.',
+    description: 'Clean your hands thoroughly with soap and water for at least 20 seconds. Dry completely before opening the kit.',
     icon: '🧼',
     duration: '1 min',
     tips: ['Use warm water', 'Dry with clean towel']
@@ -227,55 +234,57 @@ export const samplingSteps = [
   {
     step: 2,
     title: 'Open the Kit',
-    description: 'Carefully open your sealed kit and lay out all components on a clean surface. Check contents.',
+    description: 'Carefully open your sealed kit and lay out all components on a clean, flat surface. Check that all items are included.',
     icon: '📦',
     duration: '2 min',
-    tips: ['Work on clean surface', 'Verify all items included']
+    tips: ['Work on clean surface', 'Check contents list']
   },
   {
     step: 3,
-    title: 'Insert Collection Device',
-    description: 'During menstruation, insert the menstrual collection pad or device according to instructions.',
+    title: 'Attach the Collection Pad',
+    description: 'Remove the adhesive backing and place the collection pad according to the illustrated instructions in your kit.',
     icon: '🩹',
     duration: '2 min',
-    tips: ['Use during menstruation', 'Follow diagram carefully']
+    tips: ['Follow diagram carefully', 'Ensure secure placement']
   },
   {
     step: 4,
     title: 'Wait 2-4 Hours',
-    description: 'Menstrual blood naturally collects on the pad. Continue normal activities during this time.',
+    description: 'Go about your day! The pad will automatically collect the necessary sample. You can wear normal clothing and move freely.',
     icon: '⏰',
     duration: '2-4 hours',
-    tips: ['Set a timer', 'Normal activities OK']
+    tips: ['Set a timer', 'Continue normal activities']
   },
   {
     step: 5,
     title: 'Remove & Seal Sample',
-    description: 'Carefully remove the collection pad and place it in the provided sealed container immediately.',
+    description: 'Carefully remove the pad and place it in the provided sealed container. Close the container firmly until you hear a click.',
     icon: '🔒',
     duration: '2 min',
-    tips: ['Handle carefully', 'Seal container tightly']
+    tips: ['Handle carefully', 'Ensure tight seal']
   },
   {
     step: 6,
     title: 'Ship It Back',
-    description: 'Use the prepaid PostNord shipping label. Drop it at any mailbox or PostNord service point.',
+    description: 'Place the sealed container in the prepaid shipping envelope. Drop it in any USPS mailbox or schedule a pickup.',
     icon: '📮',
     duration: '5 min',
     tips: ['Use prepaid label', 'Ship same day if possible']
   },
 ];
 
+// Languages available in the app
 export const languages = [
-  { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧' },
-  { code: 'sv', name: 'Swedish', nativeName: 'Svenska', flag: '🇸🇪' },
+  { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
+  { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+  { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
-  { code: 'so', name: 'Somali', nativeName: 'Soomaali', flag: '🇸🇴' },
-  { code: 'fa', name: 'Persian', nativeName: 'فارسی', flag: '🇮🇷' },
+  { code: 'zh', name: 'Chinese', nativeName: '中文', flag: '🇨🇳' },
 ];
 
+// App slogans and taglines
 export const appTaglines = {
   main: 'Early detection saves lives',
-  secondary: 'Screen from home with menstrual blood testing',
-  mission: 'Making HPV screening accessible to every woman',
+  secondary: 'Screen from home, results on your phone',
+  mission: 'Making cancer screening accessible to every woman',
 };

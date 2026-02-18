@@ -1,12 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
+import React, { useState } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  ScrollView, 
+  TouchableOpacity
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { COLORS, educationContent, faqs } from '../data/mockData';
 
 export default function LearnScreen() {
@@ -27,10 +27,17 @@ export default function LearnScreen() {
       contentContainerStyle={styles.scrollContent}
       showsVerticalScrollIndicator={false}
     >
-      {/* Hero - Centered */}
-      <View style={styles.heroSection}>
-        <Text style={styles.heroTitle}>Knowledge is Power</Text>
-        <Text style={styles.heroSubtitle}>Early detection saves lives</Text>
+      {/* Learn Info Card - Same style as Profile */}
+      <View style={styles.section}>
+        <View style={styles.learnCard}>
+          <View style={styles.learnCircle}>
+            <Ionicons name="school" size={32} color={COLORS.white} />
+          </View>
+          <View style={styles.learnInfo}>
+            <Text style={styles.learnTitle}>Knowledge is Power</Text>
+            <Text style={styles.learnSubtitle}>Early detection saves lives</Text>
+          </View>
+        </View>
       </View>
 
       {/* Featured Content */}
@@ -199,27 +206,44 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
     paddingTop: 16,
   },
-  heroSection: {
-    backgroundColor: COLORS.white,
-    paddingVertical: 40,
-    paddingHorizontal: 24,
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  heroTitle: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  heroSubtitle: {
-    fontSize: 16,
-    color: COLORS.gray,
-    textAlign: 'center',
-  },
   section: {
     marginBottom: 24,
+  },
+  learnCard: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.white,
+    borderRadius: 16,
+    padding: 16,
+    alignItems: 'center',
+    marginHorizontal: 16,
+    marginBottom: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  learnCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  learnInfo: {
+    flex: 1,
+  },
+  learnTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: COLORS.text,
+    marginBottom: 4,
+  },
+  learnSubtitle: {
+    fontSize: 14,
+    color: COLORS.gray,
   },
   sectionHeader: {
     flexDirection: 'row',

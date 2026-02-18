@@ -1,17 +1,15 @@
-import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  TouchableOpacity,
-  TextInput,
-  Modal,
-  Platform,
-  StatusBar
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, currentKit, samplingSteps } from '../data/mockData';
+import { useState } from 'react';
+import {
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
+} from 'react-native';
+import { COLORS, currentKit, samplingSteps, userProfile } from '../data/mockData';
 
 export default function KitScreen() {
   const [showScanner, setShowScanner] = useState(false);
@@ -21,83 +19,51 @@ export default function KitScreen() {
   const isKitRegistered = currentKit.status !== 'not_registered';
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
-      
-      {/* Custom Header */}
-      <View style={styles.customHeader}>
-        <View>
-          <Text style={styles.headerTitle}>My Kit</Text>
-          <Text style={styles.headerSubtitle}>Collection & Registration</Text>
-        </View>
-        {isKitRegistered && (
-          <View style={styles.headerBadge}>
-            <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
-            <Text style={styles.headerBadgeText}>Active</Text>
-          </View>
-        )}
-      </View>
-
-      <ScrollView 
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Registration Section */}
-        {!isKitRegistered ? (
-          <View style={styles.section}>
-            <View style={styles.registrationCard}>
-              <View style={styles.iconCircle}>
-                <Ionicons name="cube-outline" size={48} color={COLORS.primary} />
-              </View>
-              <Text style={styles.registrationTitle}>Register Your Kit</Text>
-              <Text style={styles.registrationText}>
-                Scan the QR code on your kit package or enter the code manually to get started
-              </Text>
-
-              <TouchableOpacity 
-                style={styles.scanButton}
-                onPress={() => setShowScanner(true)}
-              >
-                <Ionicons name="qr-code-outline" size={24} color={COLORS.white} />
-                <Text style={styles.scanButtonText}>Scan QR Code</Text>
-              </TouchableOpacity>
-
-              <Text style={styles.orText}>OR</Text>
-
-              <TextInput
-                style={styles.codeInput}
-                placeholder="Enter kit code (e.g., KIT-2026-001234)"
-                value={kitCode}
-                onChangeText={setKitCode}
-                autoCapitalize="characters"
-              />
-
-              <TouchableOpacity style={styles.registerButton}>
-                <Text style={styles.registerButtonText}>Register Kit</Text>
-              </TouchableOpacity>
+    <ScrollView 
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* Kit Card - All info in one card like Profile */}
+      <View style={styles.section}>
+        <View style={styles.kitCard}>
+          {/* Header with icon and title */}
+          <View style={styles.kitHeader}>
+            <View style={styles.kitCircle}>
+              <Ionicons name="cube" size={32} color={COLORS.white} />
             </View>
-          </View>
-        ) : (
-          <View style={styles.section}>
-            <View style={styles.registeredCard}>
-              <View style={styles.registeredHeader}>
-                <Ionicons name="checkmark-circle" size={56} color={COLORS.success} />
-                <Text style={styles.registeredTitle}>Kit Registered!</Text>
-                <Text style={styles.registeredSubtitle}>Your kit is ready to use</Text>
+            <View style={styles.kitHeaderInfo}>
+              <Text style={styles.kitTitle}>
+                {isKitRegistered ? `${userProfile.name.split(' ')[0]}'s Kit` : 'Register Your Kit'}
+              </Text>
+              <Text style={styles.kitSubtitle}>
+                {isKitRegistered ? currentKit.id : 'Scan QR or enter code'}
+              </Text>
+            </View>
+            {isKitRegistered && (
+              <View style={styles.activeBadge}>
+                <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
+                <Text style={styles.activeBadgeText}>Active</Text>
               </View>
-              <View style={styles.kitDetailsBox}>
-                <View style={styles.detailRow}>
-                  <Text style={styles.kitDetailLabel}>Kit ID</Text>
-                  <Text style={styles.kitDetailValue}>{currentKit.id}</Text>
+            )}
+          </View>
+
+          {/* Details rows - Only if registered */}
+          {isKitRegistered && (
+            <>
+              <View style={styles.divider} />
+              <View style={styles.detailRow}>
+                <Ionicons name="flask-outline" size={20} color={COLORS.primary} />
+                <View style={styles.detailContent}>
+                  <Text style={styles.detailLabel}>Type</Text>
+                  <Text style={styles.detailValue}>{currentKit.type}</Text>
                 </View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.kitDetailLabel}>Type</Text>
-                  <Text style={styles.kitDetailValue}>{currentKit.type}</Text>
-                </View>
-                <View style={styles.detailRow}>
-                  <Text style={styles.kitDetailLabel}>Registered</Text>
-                  <Text style={styles.kitDetailValue}>
+              </View>
+              <View style={styles.detailRow}>
+                <Ionicons name="calendar-outline" size={20} color={COLORS.primary} />
+                <View style={styles.detailContent}>
+                  <Text style={styles.detailLabel}>Registered</Text>
+                  <Text style={styles.detailValue}>
                     {new Date(currentKit.registeredDate).toLocaleDateString('en-US', {
                       month: 'long',
                       day: 'numeric',
@@ -106,112 +72,120 @@ export default function KitScreen() {
                   </Text>
                 </View>
               </View>
-            </View>
-          </View>
-        )}
-
-        {/* Sampling Guide */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>How to Collect Your Sample</Text>
-          
-          <TouchableOpacity 
-            style={styles.videoCard}
-            onPress={() => setShowGuide(true)}
-          >
-            <View style={styles.videoThumbnail}>
-              <Ionicons name="play-circle" size={72} color={COLORS.white} />
-              <View style={styles.videoDurationBadge}>
-                <Text style={styles.videoDurationText}>5:00</Text>
-              </View>
-            </View>
-            <View style={styles.videoInfo}>
-              <Text style={styles.videoTitle}>📹 Watch Step-by-Step Guide</Text>
-              <Text style={styles.videoDescription}>
-                Complete video tutorial showing the entire collection process
-              </Text>
-              <View style={styles.videoMeta}>
-                <Ionicons name="eye-outline" size={14} color={COLORS.gray} />
-                <Text style={styles.videoViews}>2.3K views</Text>
-              </View>
-            </View>
-          </TouchableOpacity>
-
-          <View style={styles.stepsContainer}>
-            <Text style={styles.stepsHeader}>Collection Steps</Text>
-            {samplingSteps.map((step) => (
-              <View key={step.step} style={styles.stepCard}>
-                <View style={styles.stepNumberCircle}>
-                  <Text style={styles.stepNumberText}>{step.step}</Text>
-                </View>
-                <View style={styles.stepContent}>
-                  <View style={styles.stepHeader}>
-                    <Text style={styles.stepIcon}>{step.icon}</Text>
-                    <Text style={styles.stepTitle}>{step.title}</Text>
-                    <Text style={styles.stepDuration}>{step.duration}</Text>
-                  </View>
-                  <Text style={styles.stepDescription}>{step.description}</Text>
-                  {step.tips && (
-                    <View style={styles.tipsContainer}>
-                      {step.tips.map((tip, index) => (
-                        <Text key={index} style={styles.tipText}>💡 {tip}</Text>
-                      ))}
-                    </View>
-                  )}
+              <View style={styles.detailRow}>
+                <Ionicons name="information-circle-outline" size={20} color={COLORS.primary} />
+                <View style={styles.detailContent}>
+                  <Text style={styles.detailLabel}>Status</Text>
+                  <Text style={styles.detailValue}>
+                    {currentKit.status.charAt(0).toUpperCase() + currentKit.status.slice(1)}
+                  </Text>
                 </View>
               </View>
-            ))}
-          </View>
+            </>
+          )}
         </View>
+      </View>
 
-        {/* Reassurance Box */}
+      {/* Registration Card - Only if not registered */}
+      {!isKitRegistered && (
         <View style={styles.section}>
-          <View style={styles.reassuranceCard}>
-            <View style={styles.reassuranceIcon}>
-              <Ionicons name="heart" size={32} color={COLORS.white} />
+          <View style={styles.registrationCard}>
+            <View style={styles.iconCircle}>
+              <Ionicons name="qr-code" size={48} color={COLORS.primary} />
             </View>
-            <View style={styles.reassuranceContent}>
-              <Text style={styles.reassuranceTitle}>You've Got This! 💪</Text>
-              <Text style={styles.reassuranceText}>
-                The process is simple and painless. Thousands of women complete this successfully every day. If you have questions, our support team is here 24/7.
-              </Text>
-            </View>
-          </View>
-        </View>
+            <Text style={styles.cardTitle}>Ready to Register?</Text>
+            <Text style={styles.cardText}>
+              Scan the QR code on your kit or enter the code manually
+            </Text>
 
-        {/* Mark as Collected Button */}
-        {isKitRegistered && currentKit.status === 'registered' && (
-          <View style={styles.section}>
-            <TouchableOpacity style={styles.collectedButton}>
-              <Ionicons name="checkmark-circle-outline" size={24} color={COLORS.white} />
-              <Text style={styles.collectedButtonText}>Mark Sample as Collected</Text>
+            <TouchableOpacity 
+              style={styles.primaryButton}
+              onPress={() => setShowScanner(true)}
+            >
+              <Ionicons name="qr-code-outline" size={20} color={COLORS.white} />
+              <Text style={styles.primaryButtonText}>Scan QR Code</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.orText}>OR</Text>
+
+            <TextInput
+              style={styles.codeInput}
+              placeholder="Enter kit code"
+              value={kitCode}
+              onChangeText={setKitCode}
+              autoCapitalize="characters"
+            />
+
+            <TouchableOpacity style={styles.secondaryButton}>
+              <Text style={styles.secondaryButtonText}>Register Kit</Text>
             </TouchableOpacity>
           </View>
-        )}
+        </View>
+      )}
 
-        {/* FAQ Section */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Common Questions</Text>
-          <View style={styles.faqContainer}>
-            <FAQItem 
-              question="Does sample collection hurt?"
-              answer="Not at all! The pad is gentle and comfortable. You won't feel any discomfort during the collection process."
-            />
-            <FAQItem 
-              question="What if I make a mistake?"
-              answer="Don't worry! Contact our support team and we'll send you a replacement kit at no cost. Mistakes happen!"
-            />
-            <FAQItem 
-              question="How do I ship the sample?"
-              answer="Use the prepaid shipping label included in your kit. Just drop it in any USPS mailbox—no trip to the post office needed!"
-            />
+      {/* How to Collect */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>How to Collect Sample</Text>
+        
+        <TouchableOpacity 
+          style={styles.videoCard}
+          onPress={() => setShowGuide(true)}
+        >
+          <View style={styles.videoThumbnail}>
+            <Ionicons name="play-circle" size={64} color={COLORS.white} />
+          </View>
+          <View style={styles.videoInfo}>
+            <Text style={styles.videoTitle}>📹 Watch Video Guide</Text>
+            <Text style={styles.videoMeta}>5 min tutorial • 5.2K views</Text>
+          </View>
+        </TouchableOpacity>
+
+        <View style={styles.stepsContainer}>
+          {samplingSteps.map((step) => (
+            <View key={step.step} style={styles.stepCard}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>{step.step}</Text>
+              </View>
+              <View style={styles.stepContent}>
+                <View style={styles.stepHeader}>
+                  <Text style={styles.stepIcon}>{step.icon}</Text>
+                  <Text style={styles.stepTitle}>{step.title}</Text>
+                </View>
+                <Text style={styles.stepDescription}>{step.description}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      {/* Reassurance */}
+      <View style={styles.section}>
+        <View style={styles.reassuranceCard}>
+          <View style={styles.reassuranceIcon}>
+            <Ionicons name="heart" size={28} color={COLORS.white} />
+          </View>
+          <View style={styles.reassuranceContent}>
+            <Text style={styles.reassuranceTitle}>You've Got This! 💪</Text>
+            <Text style={styles.reassuranceText}>
+              Simple and painless. Thousands complete this successfully every day.
+            </Text>
           </View>
         </View>
+      </View>
 
-        {/* Bottom Padding for tab bar */}
-        <View style={styles.bottomPadding} />
-      </ScrollView>
+      {/* Mark Collected Button */}
+      {isKitRegistered && currentKit.status === 'registered' && (
+        <View style={styles.section}>
+          <TouchableOpacity style={styles.collectedButton}>
+            <Ionicons name="checkmark-circle-outline" size={20} color={COLORS.white} />
+            <Text style={styles.collectedButtonText}>Mark as Collected</Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
-      {/* Scanner Modal */}
+      <View style={styles.bottomPadding} />
+
+      {/* Modals */}
       <Modal visible={showScanner} animationType="slide">
         <View style={styles.modalContainer}>
           <View style={styles.modalHeader}>
@@ -220,262 +194,229 @@ export default function KitScreen() {
               <Ionicons name="close" size={28} color={COLORS.text} />
             </TouchableOpacity>
           </View>
-          <View style={styles.scannerPlaceholder}>
-            <View style={styles.scanFrame}>
-              <Ionicons name="qr-code" size={120} color={COLORS.gray} />
-            </View>
-            <Text style={styles.scannerText}>Camera scanner would appear here</Text>
-            <Text style={styles.scannerSubtext}>Point camera at QR code on kit package</Text>
+          <View style={styles.modalContent}>
+            <Ionicons name="qr-code" size={120} color={COLORS.gray} />
+            <Text style={styles.modalText}>Camera scanner would appear here</Text>
           </View>
         </View>
       </Modal>
 
-      {/* Guide Modal */}
       <Modal visible={showGuide} animationType="slide">
         <View style={styles.modalContainer}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Sampling Guide</Text>
+            <Text style={styles.modalTitle}>Video Guide</Text>
             <TouchableOpacity onPress={() => setShowGuide(false)}>
               <Ionicons name="close" size={28} color={COLORS.text} />
             </TouchableOpacity>
           </View>
-          <View style={styles.videoPlaceholder}>
-            <View style={styles.playButton}>
-              <Ionicons name="play-circle" size={120} color={COLORS.primary} />
-            </View>
-            <Text style={styles.videoPlaceholderText}>Video player would appear here</Text>
-            <Text style={styles.videoPlaceholderSubtext}>Step-by-step collection tutorial</Text>
+          <View style={styles.modalContent}>
+            <Ionicons name="play-circle" size={120} color={COLORS.primary} />
+            <Text style={styles.modalText}>Video player would appear here</Text>
           </View>
         </View>
       </Modal>
-    </View>
+    </ScrollView>
   );
 }
-
-const FAQItem = ({ question, answer }) => (
-  <View style={styles.faqItem}>
-    <View style={styles.faqQuestion}>
-      <Ionicons name="help-circle" size={20} color={COLORS.primary} />
-      <Text style={styles.faqQuestionText}>{question}</Text>
-    </View>
-    <Text style={styles.faqAnswer}>{answer}</Text>
-  </View>
-);
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
-  customHeader: {
+  scrollContent: {
+    paddingBottom: 100,
+    paddingTop: 16,
+  },
+  section: {
+    paddingHorizontal: 16,
+    marginBottom: 20,
+  },
+  kitCard: {
     backgroundColor: COLORS.white,
-    paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'ios' ? 50 : 16,
-    paddingBottom: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderRadius: 16,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
   },
-  headerTitle: {
-    fontSize: 24,
+  kitHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  kitCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  kitHeaderInfo: {
+    flex: 1,
+  },
+  kitTitle: {
+    fontSize: 22,
     fontWeight: 'bold',
     color: COLORS.text,
+    marginBottom: 4,
   },
-  headerSubtitle: {
+  kitSubtitle: {
     fontSize: 13,
     color: COLORS.gray,
-    marginTop: 2,
   },
-  headerBadge: {
+  divider: {
+    height: 1,
+    backgroundColor: '#F0F0F0',
+    marginVertical: 16,
+  },
+  detailsCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  detailRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F7FAFC',
+  },
+  detailContent: {
+    marginLeft: 12,
+    flex: 1,
+  },
+  detailLabel: {
+    fontSize: 12,
+    color: COLORS.gray,
+    marginBottom: 4,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  detailValue: {
+    fontSize: 15,
+    color: COLORS.text,
+    fontWeight: '500',
+  },
+  activeBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#E8F5E9',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: 16,
+    borderRadius: 12,
   },
-  headerBadgeText: {
+  activeBadgeText: {
     fontSize: 12,
     color: COLORS.success,
     fontWeight: '600',
     marginLeft: 4,
   },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 100,
-  },
-  section: {
-    paddingHorizontal: 16,
-    marginTop: 20,
-  },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
     color: COLORS.text,
-    marginBottom: 16,
+    marginBottom: 12,
   },
   registrationCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 20,
-    padding: 32,
+    borderRadius: 16,
+    padding: 24,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowRadius: 8,
+    elevation: 3,
   },
   iconCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: '#F0E7FF',
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: '#F0E8F5',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 20,
+    marginBottom: 16,
   },
-  registrationTitle: {
-    fontSize: 24,
+  cardTitle: {
+    fontSize: 20,
     fontWeight: 'bold',
     color: COLORS.text,
     marginBottom: 8,
   },
-  registrationText: {
+  cardText: {
     fontSize: 14,
     color: COLORS.gray,
     textAlign: 'center',
+    marginBottom: 20,
     lineHeight: 20,
-    marginBottom: 24,
   },
-  scanButton: {
+  primaryButton: {
     backgroundColor: COLORS.primary,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 28,
-    paddingVertical: 14,
-    borderRadius: 16,
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 12,
+    marginBottom: 16,
   },
-  scanButtonText: {
+  primaryButtonText: {
     color: COLORS.white,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
     marginLeft: 8,
   },
   orText: {
     fontSize: 14,
     color: COLORS.gray,
-    marginVertical: 20,
+    marginBottom: 16,
   },
   codeInput: {
     width: '100%',
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: '#E0E0E0',
     borderRadius: 12,
-    padding: 14,
+    padding: 12,
     fontSize: 15,
-    marginBottom: 16,
-    backgroundColor: COLORS.white,
+    marginBottom: 12,
   },
-  registerButton: {
+  secondaryButton: {
     backgroundColor: COLORS.secondary,
     width: '100%',
-    padding: 14,
-    borderRadius: 16,
-    alignItems: 'center',
-  },
-  registerButtonText: {
-    color: COLORS.white,
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  registeredCard: {
-    backgroundColor: COLORS.white,
-    borderRadius: 20,
-    padding: 28,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  registeredHeader: {
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  registeredTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: COLORS.text,
-    marginTop: 12,
-  },
-  registeredSubtitle: {
-    fontSize: 14,
-    color: COLORS.gray,
-    marginTop: 4,
-  },
-  kitDetailsBox: {
-    backgroundColor: '#F8F9FA',
+    padding: 12,
     borderRadius: 12,
-    padding: 16,
+    alignItems: 'center',
   },
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
-  },
-  kitDetailLabel: {
-    fontSize: 13,
-    color: COLORS.gray,
-    fontWeight: '600',
-  },
-  kitDetailValue: {
-    fontSize: 14,
-    color: COLORS.text,
-    fontWeight: '600',
+  secondaryButtonText: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
   },
   videoCard: {
     backgroundColor: COLORS.white,
     borderRadius: 16,
     overflow: 'hidden',
-    marginBottom: 24,
+    marginBottom: 16,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowRadius: 8,
+    elevation: 3,
   },
   videoThumbnail: {
+    height: 140,
     backgroundColor: COLORS.primary,
-    height: 180,
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
-  },
-  videoDurationBadge: {
-    position: 'absolute',
-    bottom: 12,
-    right: 12,
-    backgroundColor: 'rgba(0,0,0,0.7)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
-  },
-  videoDurationText: {
-    color: COLORS.white,
-    fontSize: 12,
-    fontWeight: '600',
   },
   videoInfo: {
     padding: 16,
@@ -486,46 +427,29 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     marginBottom: 6,
   },
-  videoDescription: {
-    fontSize: 13,
-    color: COLORS.gray,
-    lineHeight: 18,
-    marginBottom: 8,
-  },
   videoMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  videoViews: {
     fontSize: 12,
     color: COLORS.gray,
-    marginLeft: 4,
   },
   stepsContainer: {
     marginTop: 8,
   },
-  stepsHeader: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: COLORS.text,
-    marginBottom: 12,
-  },
   stepCard: {
     flexDirection: 'row',
     backgroundColor: COLORS.white,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
-    shadowRadius: 8,
+    shadowRadius: 4,
     elevation: 2,
   },
-  stepNumberCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+  stepNumber: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: COLORS.primary,
     alignItems: 'center',
     justifyContent: 'center',
@@ -533,7 +457,7 @@ const styles = StyleSheet.create({
   },
   stepNumberText: {
     color: COLORS.white,
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: 'bold',
   },
   stepContent: {
@@ -542,123 +466,66 @@ const styles = StyleSheet.create({
   stepHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 6,
   },
   stepIcon: {
-    fontSize: 20,
+    fontSize: 18,
     marginRight: 8,
   },
   stepTitle: {
     fontSize: 15,
     fontWeight: 'bold',
     color: COLORS.text,
-    flex: 1,
-  },
-  stepDuration: {
-    fontSize: 11,
-    color: COLORS.gray,
-    backgroundColor: '#F0F0F0',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
   },
   stepDescription: {
     fontSize: 13,
     color: COLORS.gray,
     lineHeight: 18,
   },
-  tipsContainer: {
-    marginTop: 8,
-    paddingLeft: 8,
-  },
-  tipText: {
-    fontSize: 12,
-    color: COLORS.text,
-    lineHeight: 18,
-    opacity: 0.8,
-  },
   reassuranceCard: {
     flexDirection: 'row',
     backgroundColor: '#FFE5EC',
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     borderWidth: 1,
     borderColor: COLORS.accent,
   },
   reassuranceIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: COLORS.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 16,
+    marginRight: 12,
   },
   reassuranceContent: {
     flex: 1,
   },
   reassuranceTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
     color: COLORS.text,
-    marginBottom: 8,
+    marginBottom: 6,
   },
   reassuranceText: {
     fontSize: 13,
     color: COLORS.text,
-    lineHeight: 20,
+    lineHeight: 18,
   },
   collectedButton: {
     backgroundColor: COLORS.success,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 16,
-    borderRadius: 16,
-    shadowColor: COLORS.success,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
+    padding: 14,
+    borderRadius: 12,
   },
   collectedButtonText: {
     color: COLORS.white,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
     marginLeft: 8,
-  },
-  faqContainer: {
-    backgroundColor: COLORS.white,
-    borderRadius: 16,
-    padding: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  faqItem: {
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
-  },
-  faqQuestion: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  faqQuestionText: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: COLORS.text,
-    marginLeft: 8,
-    flex: 1,
-  },
-  faqAnswer: {
-    fontSize: 13,
-    color: COLORS.gray,
-    lineHeight: 18,
-    marginLeft: 28,
   },
   modalContainer: {
     flex: 1,
@@ -669,7 +536,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 20,
-    paddingTop: Platform.OS === 'ios' ? 60 : 20,
     borderBottomWidth: 1,
     borderBottomColor: '#F0F0F0',
   },
@@ -678,55 +544,16 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.text,
   },
-  scannerPlaceholder: {
+  modalContent: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,
-    backgroundColor: '#F8F9FA',
   },
-  scanFrame: {
-    width: 250,
-    height: 250,
-    borderRadius: 20,
-    backgroundColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: COLORS.primary,
-    borderStyle: 'dashed',
-  },
-  scannerText: {
+  modalText: {
     fontSize: 16,
-    color: COLORS.text,
-    marginTop: 24,
-    textAlign: 'center',
-  },
-  scannerSubtext: {
-    fontSize: 14,
     color: COLORS.gray,
-    marginTop: 8,
-    textAlign: 'center',
-  },
-  videoPlaceholder: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 32,
-    backgroundColor: '#F0F0F0',
-  },
-  playButton: {
-    marginBottom: 24,
-  },
-  videoPlaceholderText: {
-    fontSize: 16,
-    color: COLORS.text,
-    textAlign: 'center',
-  },
-  videoPlaceholderSubtext: {
-    fontSize: 14,
-    color: COLORS.gray,
-    marginTop: 8,
+    marginTop: 20,
     textAlign: 'center',
   },
   bottomPadding: {
