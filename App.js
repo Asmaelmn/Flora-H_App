@@ -1,20 +1,20 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Import screens
-import ProfileScreen from './screens/ProfileScreen';
 import HomeScreen from './screens/HomeScreen';
 import KitScreen from './screens/KitScreen';
-import ResultsScreen from './screens/ResultsScreen';
 import LearnScreen from './screens/LearnScreen';
+import ProfileScreen from './screens/ProfileScreen';
+import ResultsScreen from './screens/ResultsScreen';
 
 const Tab = createBottomTabNavigator();
 
 const COLORS = {
-  primary: '#8B7AB8',
+  primary: '#9B7BB3',
   secondary: '#A8C9A3',
   accent: '#E8B4B8',
   background: '#F9F7F4',
@@ -25,6 +25,7 @@ const COLORS = {
 
 export default function App() {
   return (
+    <SafeAreaProvider>
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
@@ -51,10 +52,8 @@ export default function App() {
             backgroundColor: COLORS.white,
             borderTopWidth: 1,
             borderTopColor: '#E2E8F0',
-            height: Platform.OS === 'ios' ? 88 : 65,
-            paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+            paddingBottom: Platform.OS === 'ios' ? 20 : 8,
             paddingTop: 8,
-            position: 'absolute',
             elevation: 8,
             shadowColor: '#000',
             shadowOffset: { width: 0, height: -2 },
@@ -67,14 +66,15 @@ export default function App() {
             marginBottom: Platform.OS === 'ios' ? 0 : 4,
           },
           headerStyle: {
-            backgroundColor: COLORS.white,
+            backgroundColor: '#9B7BB3',
             elevation: 0,
             shadowOpacity: 0,
           },
-          headerTintColor: COLORS.text,
+          headerTintColor: '#FFFFFF',
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 20,
+            color: '#FFFFFF',
           },
           tabBarHideOnKeyboard: true,
         })}
@@ -82,7 +82,7 @@ export default function App() {
         <Tab.Screen 
           name="HealthHer" 
           component={HomeScreen}
-          options={{ title: 'HealthHer' }}
+          options={{ title: 'HealthHer', tabBarLabel: 'Home' }}
         />
         <Tab.Screen 
           name="My Kit" 
@@ -106,5 +106,6 @@ export default function App() {
         />
       </Tab.Navigator>
     </NavigationContainer>
+    </SafeAreaProvider>
   );
 }

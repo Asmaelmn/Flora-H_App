@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  TouchableOpacity
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+import {
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from 'react-native';
 import { COLORS, educationContent, faqs } from '../data/mockData';
 
 export default function LearnScreen() {
@@ -265,13 +265,14 @@ const styles = StyleSheet.create({
   },
   featuredScroll: {
     paddingHorizontal: 16,
+    paddingBottom: 12,
+    paddingTop: 4,
     gap: 16,
   },
   featuredCard: {
     width: 280,
     backgroundColor: COLORS.white,
     borderRadius: 16,
-    overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -284,6 +285,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    overflow: 'hidden',
   },
   thumbnailEmoji: {
     fontSize: 56,

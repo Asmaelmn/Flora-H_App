@@ -1,5 +1,7 @@
 export const COLORS = {
-  primary: '#8B7AB8',
+  primary: '#9B7BB3',
+  primaryLight: '#F2ECF8',
+  primaryMid: '#B8A5C9',
   secondary: '#A8C9A3',
   accent: '#E8B4B8',
   background: '#F9F7F4',
@@ -58,9 +60,9 @@ export const currentKit = {
   shippedDate: '2026-02-13',
   receivedByLabDate: '2026-02-14',
   estimatedResultsDate: '2026-02-20',
-  type: 'Comprehensive Panel',
-  testsIncluded: ['Cervical', 'Ovarian', 'Endometrial'],
-  trackingNumber: 'USPS-9876543210',
+  type: 'HPV Menstrual Pad Test',
+  testsIncluded: ['hrHPV DNA Detection', 'HPV 16/18 Genotyping', 'Sample Quality Control'],
+  trackingNumber: 'POSTNORD-9876543210',
 };
 
 export const trackingSteps = [
@@ -71,29 +73,24 @@ export const trackingSteps = [
   { id: 5, label: 'Results Ready', status: 'pending', date: 'Est. Feb 20', time: '' },
 ];
 
-// More detailed test results with biomarker data
+// HPV menstrual pad test results — based on BMJ study (bmj-2024-082655)
+// Targets 14 clinically validated high-risk HPV types (same as standard hrHPV DNA tests):
+// HPV 16, 18, 31, 33, 35, 39, 45, 51, 52, 56, 58, 59, 66, 68
 export const testHistory = [
   {
     id: 1,
     date: '2025-08-15',
-    type: 'Comprehensive Screening',
+    type: 'HPV Menstrual Pad Test',
     result: 'Normal',
     status: 'completed',
-    summary: 'All biomarkers within normal range. Continue regular screening schedule.',
+    summary: 'No high-risk HPV DNA detected in menstrual blood sample. Continue annual screening.',
     detailedResults: {
-      cervical: {
-        hpv: { value: 'Negative', normal: 'Negative', unit: '' },
-        cytology: { value: 'Normal', normal: 'Normal', unit: '' },
-        riskScore: 'Low'
-      },
-      ovarian: {
-        ca125: { value: 18, normal: '<35', unit: 'U/mL' },
-        he4: { value: 42, normal: '<70', unit: 'pmol/L' },
-        riskScore: 'Low'
-      },
-      endometrial: {
-        thickness: { value: 6, normal: '<11', unit: 'mm' },
-        biomarkers: { value: 'Normal', normal: 'Normal', unit: '' },
+      hpvDNA: {
+        hrhpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hpv16: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hpv18: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        otherHrHpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        sampleQuality: { value: 'Adequate', normal: 'Adequate', unit: '' },
         riskScore: 'Low'
       }
     }
@@ -101,19 +98,17 @@ export const testHistory = [
   {
     id: 2,
     date: '2025-02-10',
-    type: 'Ovarian & Endometrial Screening',
+    type: 'HPV Menstrual Pad Test',
     result: 'Normal',
     status: 'completed',
-    summary: 'No concerning markers detected. Next screening in 6 months.',
+    summary: 'All 14 high-risk HPV types not detected. Sample quality optimal.',
     detailedResults: {
-      ovarian: {
-        ca125: { value: 22, normal: '<35', unit: 'U/mL' },
-        he4: { value: 48, normal: '<70', unit: 'pmol/L' },
-        riskScore: 'Low'
-      },
-      endometrial: {
-        thickness: { value: 7, normal: '<11', unit: 'mm' },
-        biomarkers: { value: 'Normal', normal: 'Normal', unit: '' },
+      hpvDNA: {
+        hrhpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hpv16: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hpv18: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        otherHrHpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        sampleQuality: { value: 'Adequate', normal: 'Adequate', unit: '' },
         riskScore: 'Low'
       }
     }
@@ -121,16 +116,19 @@ export const testHistory = [
   {
     id: 3,
     date: '2024-08-20',
-    type: 'Cervical Screening',
+    type: 'HPV Menstrual Pad Test',
     result: 'Needs Follow-up',
     status: 'completed',
-    summary: 'HPV positive detected. Follow-up colposcopy performed - no abnormalities found.',
+    summary: 'High-risk HPV Type 16 DNA detected in menstrual blood. Follow-up colposcopy performed – no CIN lesions found.',
     detailedResults: {
-      cervical: {
-        hpv: { value: 'Positive (Type 16)', normal: 'Negative', unit: '' },
-        cytology: { value: 'ASCUS', normal: 'Normal', unit: '' },
+      hpvDNA: {
+        hrhpv: { value: 'Detected', normal: 'Not Detected', unit: '' },
+        hpv16: { value: 'Detected', normal: 'Not Detected', unit: '' },
+        hpv18: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        otherHrHpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        sampleQuality: { value: 'Adequate', normal: 'Adequate', unit: '' },
         riskScore: 'Moderate',
-        followUp: 'Completed - Colposcopy normal'
+        followUp: 'Colposcopy performed – no CIN lesions detected. Repeat HPV test in 12 months.'
       }
     }
   }
@@ -139,61 +137,71 @@ export const testHistory = [
 export const educationContent = [
   {
     id: 1,
-    title: 'Understanding Cervical Cancer Screening',
-    category: 'Cervical',
+    title: 'HPV: What Every Woman Should Know',
+    category: 'HPV',
     duration: '3 min',
     thumbnail: '🔬',
-    description: 'Learn how early detection saves lives and what to expect from your results.',
+    description: 'Understand how HPV spreads, which types are high-risk, and how early detection protects you.',
     views: '2.3K',
     featured: true
   },
   {
     id: 2,
-    title: 'Ovarian Cancer: Know Your Risk',
-    category: 'Ovarian',
+    title: 'How the Menstrual Pad Test Works',
+    category: 'Testing',
     duration: '4 min',
-    thumbnail: '📊',
-    description: 'Understanding risk factors and when to seek additional screening.',
-    views: '1.8K',
-    featured: true
-  },
-  {
-    id: 3,
-    title: 'Myths About Cancer Screening',
-    category: 'General',
-    duration: '2 min',
-    thumbnail: '💡',
-    description: 'Debunking common misconceptions about cancer screening.',
-    views: '3.1K',
-    featured: false
-  },
-  {
-    id: 4,
-    title: 'How to Use Your Home Kit',
-    category: 'How-To',
-    duration: '5 min',
     thumbnail: '📦',
-    description: 'Step-by-step video guide for sample collection at home.',
+    description: 'Step-by-step guide to collecting your sample at home with your HealthHer kit.',
     views: '5.2K',
     featured: true
   },
   {
-    id: 5,
-    title: 'Reading Your Results',
-    category: 'Results',
+    id: 3,
+    title: 'HPV Vaccination in Sweden',
+    category: 'Prevention',
+    duration: '3 min',
+    thumbnail: '💉',
+    description: "Learn about Sweden's national HPV vaccination programme and who it covers.",
+    views: '1.8K',
+    featured: true
+  },
+  {
+    id: 4,
+    title: 'Reading Your HPV Test Results',
+    category: 'Testing',
     duration: '3 min',
     thumbnail: '📋',
-    description: 'What your results mean and next steps for your health.',
+    description: 'What "hrHPV Detected" or "Not Detected" means and what your next steps should be.',
     views: '1.5K',
     featured: false
   },
   {
-    id: 6,
-    title: 'Endometrial Cancer Awareness',
-    category: 'Endometrial',
+    id: 5,
+    title: 'Cervical Screening in Sweden (NKCx)',
+    category: 'General',
     duration: '4 min',
-    thumbnail: '🎗️',
-    description: 'Signs, symptoms, and importance of early detection.',
+    thumbnail: '🩺',
+    description: "How Sweden's national organised cervical screening programme works and where HealthHer fits in.",
+    views: '3.1K',
+    featured: false
+  },
+  {
+    id: 6,
+    title: 'Myths About HPV & Cancer Risk',
+    category: 'HPV',
+    duration: '2 min',
+    thumbnail: '💡',
+    description: 'Debunking common misconceptions about HPV, sexual health, and cancer screening.',
+    views: '2.0K',
+    featured: false
+  },
+  {
+    id: 7,
+    title: 'Lifestyle & HPV Prevention',
+    category: 'Prevention',
+    duration: '4 min',
+    thumbnail: '🥗',
+    description: 'Evidence-based habits that support your immune system in clearing HPV naturally.',
     views: '1.2K',
     featured: false
   },
@@ -201,24 +209,24 @@ export const educationContent = [
 
 export const faqs = [
   {
-    question: 'How accurate is the home screening kit?',
-    answer: 'Our screening kit uses the same laboratory-grade technology as clinical settings, with 95%+ accuracy for detecting cancer biomarkers. All samples are analyzed by CLIA-certified medical laboratories with board-certified pathologists reviewing results.',
+    question: 'How accurate is the HealthHer pad test?',
+    answer: 'The test uses PCR-based HPV DNA detection — the same technology as clinical high-risk HPV tests — targeting all 14 clinically validated high-risk types. All samples are analysed by ISO 15189-accredited laboratories with certified pathologists reviewing results.',
   },
   {
     question: 'How long does it take to get results?',
-    answer: 'Typically 5-7 business days from when your sample arrives at the lab. You\'ll receive push notifications and email alerts as soon as results are ready. You can track your sample status in real-time on the Home screen.',
+    answer: "Typically 5–7 business days from when your sample arrives at the lab via PostNord. You'll receive a push notification and email as soon as results are ready, and you can track your sample status in real-time on the Home screen.",
   },
   {
-    question: 'What if my results show something concerning?',
-    answer: 'You\'ll receive clear next steps with your results. If follow-up is needed, our health navigators will help you schedule appointments with specialists in your area. We can also facilitate telemedicine consultations within 24-48 hours.',
+    question: 'What if my results show hrHPV detected?',
+    answer: "You'll receive clear next steps with your results. If HPV 16 or 18 is found, colposcopy referral is recommended. For other high-risk types, a repeat test in 12 months is the standard pathway. Our health navigators can help you navigate the Swedish healthcare system (Vården).",
   },
   {
     question: 'Is my data private and secure?',
-    answer: 'Absolutely. We use HIPAA-compliant 256-bit encryption for all data transmission and storage. Your health data is never shared with third parties without your explicit written consent. You have full control over who can access your results.',
+    answer: 'Absolutely. We comply fully with GDPR and use 256-bit encryption for all data transmission and storage. Your health data is never shared with third parties without your explicit written consent, and you can withdraw consent or delete your data at any time.',
   },
   {
-    question: 'What happens if I need to cancel or reschedule my kit?',
-    answer: 'You can cancel or request a new kit anytime through the app. Unused kits have a 12-month shelf life. Contact our support team for assistance.',
+    question: 'Does this replace my regular screening in Sweden?',
+    answer: "HealthHer is a complementary tool. Sweden's national organised cervical screening (NKCx) invites women aged 23–70 every 3 years (ages 23–49) and every 5 years (ages 50–70). If your HealthHer result requires follow-up, we'll guide you through the referral process.",
   },
 ];
 
@@ -266,10 +274,10 @@ export const samplingSteps = [
   {
     step: 6,
     title: 'Ship It Back',
-    description: 'Place the sealed container in the prepaid shipping envelope. Drop it in any USPS mailbox or schedule a pickup.',
+    description: 'Place the sealed container in the prepaid return envelope. Drop it in any PostNord mailbox or schedule a free home pickup via the PostNord app.',
     icon: '📮',
     duration: '5 min',
-    tips: ['Use prepaid label', 'Ship same day if possible']
+    tips: ['Use the prepaid PostNord label', 'Ship the same day if possible']
   },
 ];
 
