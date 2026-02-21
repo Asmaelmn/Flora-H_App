@@ -1,13 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
-  Modal,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View
+    Modal,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { COLORS, currentKit, samplingSteps, userProfile } from '../data/mockData';
 
@@ -24,6 +24,32 @@ export default function KitScreen() {
       contentContainerStyle={styles.scrollContent}
       showsVerticalScrollIndicator={false}
     >
+      {/* Register Kit via QR Code - always visible */}
+      <View style={styles.section}>
+        <View style={styles.qrRegisterCard}>
+          <View style={styles.qrRegisterLeft}>
+            <View style={styles.qrIconCircle}>
+              <Ionicons name="qr-code-outline" size={26} color={COLORS.white} />
+            </View>
+            <View style={styles.qrRegisterInfo}>
+              <Text style={styles.qrRegisterTitle}>
+                {isKitRegistered ? 'Register a New Kit' : 'Scan to Register'}
+              </Text>
+              <Text style={styles.qrRegisterSubtitle}>
+                {isKitRegistered ? 'Replace or add another kit' : 'Point camera at QR code on kit'}
+              </Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            style={styles.qrRegisterButton}
+            onPress={() => setShowScanner(true)}
+          >
+            <Text style={styles.qrRegisterButtonText}>Scan QR</Text>
+            <Ionicons name="chevron-forward" size={16} color={COLORS.white} />
+          </TouchableOpacity>
+        </View>
+      </View>
+
       {/* Kit Card - All info in one card like Profile */}
       <View style={styles.section}>
         <View style={styles.kitCard}>
@@ -558,5 +584,62 @@ const styles = StyleSheet.create({
   },
   bottomPadding: {
     height: 40,
+  },
+  qrRegisterCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+    borderLeftWidth: 4,
+    borderLeftColor: COLORS.primary,
+  },
+  qrRegisterLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  qrIconCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  qrRegisterInfo: {
+    flex: 1,
+  },
+  qrRegisterTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: COLORS.text,
+    marginBottom: 2,
+  },
+  qrRegisterSubtitle: {
+    fontSize: 12,
+    color: COLORS.gray,
+  },
+  qrRegisterButton: {
+    backgroundColor: COLORS.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    marginLeft: 10,
+  },
+  qrRegisterButtonText: {
+    color: COLORS.white,
+    fontSize: 13,
+    fontWeight: 'bold',
+    marginRight: 4,
   },
 });

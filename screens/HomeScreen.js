@@ -1,14 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
-  Alert,
-  Image,
-  Modal,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
+    Alert,
+    Image,
+    Modal,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from 'react-native';
 import { COLORS, currentKit, trackingSteps, userProfile } from '../data/mockData';
 
@@ -25,7 +25,7 @@ export default function HomeScreen() {
   const handleOrderComplete = () => {
     setOrderStep(1);
     setShowOrderModal(false);
-    Alert.alert('Order Confirmed! 🎉', 'Your HealthHer kit will be delivered via PostNord in 3–5 business days.');
+    Alert.alert('Order Confirmed! 🎉', 'Your Flora - H kit will be delivered via PostNord in 3–5 business days.');
   };
 
   return (
@@ -310,7 +310,7 @@ export default function HomeScreen() {
             {[
               { icon: 'chatbubble-ellipses', label: 'Chat with a Navigator', sub: 'Average response: 5 min', iconColor: COLORS.primary, bg: '#F2ECF8' },
               { icon: 'call', label: 'Call Us', sub: '+46 8 123 456 78 · Mon–Fri 08:00–17:00', iconColor: COLORS.success, bg: '#E8F5E9' },
-              { icon: 'mail', label: 'Email Support', sub: 'support@healthher.se', iconColor: COLORS.warning, bg: '#FFF4E6' },
+              { icon: 'mail', label: 'Email Support', sub: 'support@flora-h.se', iconColor: COLORS.warning, bg: '#FFF4E6' },
             ].map((item, i) => (
               <TouchableOpacity key={i} style={styles.supportOption}>
                 <View style={[styles.supportOptionIcon, { backgroundColor: item.bg }]}>

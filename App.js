@@ -34,7 +34,7 @@ export default function App() {
 
             if (route.name === 'Profile') {
               iconName = focused ? 'person' : 'person-outline';
-            } else if (route.name === 'HealthHer') {
+            } else if (route.name === 'Flora - H') {
               iconName = focused ? 'home' : 'home-outline';
             } else if (route.name === 'My Kit') {
               iconName = focused ? 'cube' : 'cube-outline';
@@ -80,9 +80,9 @@ export default function App() {
         })}
       >
         <Tab.Screen 
-          name="HealthHer" 
+          name="Flora - H" 
           component={HomeScreen}
-          options={{ title: 'HealthHer', tabBarLabel: 'Home' }}
+          options={{ title: 'Flora - H', tabBarLabel: 'Home' }}
         />
         <Tab.Screen 
           name="My Kit" 

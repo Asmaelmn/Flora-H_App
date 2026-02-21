@@ -231,7 +231,7 @@ export default function ResultsScreen() {
             <View style={styles.guideContent}>
               <Text style={styles.guideTitle}>How It Works</Text>
               <Text style={styles.guideText}>
-                HPV-infected cells and free viral DNA shed into menstrual fluid. Your HealthHer pad collects a sample at home, which is then analysed by PCR in an ISO 15189-accredited lab — detecting the same 14 high-risk types as clinical tests.
+                HPV-infected cells and free viral DNA shed into menstrual fluid. Your Flora - H pad collects a sample at home, which is then analysed by PCR in an ISO 15189-accredited lab — detecting the same 14 high-risk types as clinical tests.
               </Text>
             </View>
           </View>
@@ -273,7 +273,7 @@ export default function ResultsScreen() {
             {[
               { icon: 'chatbubble-ellipses', label: 'Chat with a Navigator', sub: 'Average response: 5 min', iconColor: COLORS.primary, bg: '#F2ECF8' },
               { icon: 'call', label: 'Call Us', sub: '+46 8 123 456 78 · Mon–Fri 08:00–17:00', iconColor: COLORS.success, bg: '#E8F5E9' },
-              { icon: 'mail', label: 'Email Support', sub: 'support@healthher.se', iconColor: COLORS.warning, bg: '#FFF4E6' },
+              { icon: 'mail', label: 'Email Support', sub: 'support@flora-h.se', iconColor: COLORS.warning, bg: '#FFF4E6' },
             ].map((item, i) => (
               <TouchableOpacity
                 key={i}

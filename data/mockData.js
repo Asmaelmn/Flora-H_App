@@ -151,7 +151,7 @@ export const educationContent = [
     category: 'Testing',
     duration: '4 min',
     thumbnail: '📦',
-    description: 'Step-by-step guide to collecting your sample at home with your HealthHer kit.',
+    description: 'Step-by-step guide to collecting your sample at home with your Flora - H kit.',
     views: '5.2K',
     featured: true
   },
@@ -181,7 +181,7 @@ export const educationContent = [
     category: 'General',
     duration: '4 min',
     thumbnail: '🩺',
-    description: "How Sweden's national organised cervical screening programme works and where HealthHer fits in.",
+    description: "How Sweden's national organised cervical screening programme works and where Flora - H fits in.",
     views: '3.1K',
     featured: false
   },
@@ -209,7 +209,7 @@ export const educationContent = [
 
 export const faqs = [
   {
-    question: 'How accurate is the HealthHer pad test?',
+    question: 'How accurate is the Flora - H pad test?',
     answer: 'The test uses PCR-based HPV DNA detection — the same technology as clinical high-risk HPV tests — targeting all 14 clinically validated high-risk types. All samples are analysed by ISO 15189-accredited laboratories with certified pathologists reviewing results.',
   },
   {
@@ -226,7 +226,7 @@ export const faqs = [
   },
   {
     question: 'Does this replace my regular screening in Sweden?',
-    answer: "HealthHer is a complementary tool. Sweden's national organised cervical screening (NKCx) invites women aged 23–70 every 3 years (ages 23–49) and every 5 years (ages 50–70). If your HealthHer result requires follow-up, we'll guide you through the referral process.",
+    answer: "Flora - H is a complementary tool. Sweden's national organised cervical screening (NKCx) invites women aged 23–70 every 3 years (ages 23–49) and every 5 years (ages 50–70). If your Flora - H result requires follow-up, we'll guide you through the referral process.",
   },
 ];
 
