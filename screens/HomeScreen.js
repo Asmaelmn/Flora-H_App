@@ -1,14 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
-    Alert,
-    Image,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { COLORS, currentKit, trackingSteps, userProfile } from '../data/mockData';
 
@@ -44,11 +44,13 @@ export default function HomeScreen() {
           <Text style={styles.heroName}>{userProfile.name.split(' ')[0]} 👋</Text>
         </View>
         {/* Logo absolutely positioned — never affects banner height */}
-        <Image
-          source={require('../assets/logo.png')}
-          style={styles.heroLogoImg}
-          resizeMode="contain"
-        />
+        <View style={styles.heroLogoWrapper}>
+          <Image
+            source={require('../assets/logo.png')}
+            style={styles.heroLogoImg}
+            resizeMode="contain"
+          />
+        </View>
       </View>
 
       {/* ── Stats Row ── */}
@@ -405,12 +407,16 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.05)', left: -40, bottom: -40,
   },
   heroTextBlock: { paddingRight: 150 },
-  heroLogoImg: {
+  heroLogoWrapper: {
     position: 'absolute',
     right: -8,
-    bottom: -12,
-    width: 140,
-    height: 140,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+  },
+  heroLogoImg: {
+    width: 165,
+    height: 165,
   },
   heroWelcome: { fontSize: 16, color: 'rgba(255,255,255,0.85)', marginBottom: 4 },
   heroName: { fontSize: 30, fontWeight: 'bold', color: COLORS.white },
