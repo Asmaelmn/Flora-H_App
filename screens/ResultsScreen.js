@@ -1,19 +1,126 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
-    Alert,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { COLORS, currentKit, testHistory } from '../data/mockData';
+
+// Evidence-based: WHO (2022), CDC, Lancet Oncol (Schiffman et al.), NKCx Sweden
+const RESULT_MEANING = {
+  Low: {
+    color: COLORS.success,
+    bg: '#E8F5E9',
+    icon: 'checkmark-circle',
+    tag: 'All clear',
+    headline: 'Your result is reassuring',
+    body: 'Your sample came back completely clear. No DNA from any high-risk HPV types was found — exactly the result you want.',
+    stats: [
+      { emoji: '📉', text: 'Less than 1% chance of developing cervical precancer over the next 10 years (WHO, 2022)' },
+      { emoji: '🛡️', text: 'HPV-negative women have 70–200× lower risk than HPV-positive women' },
+      { emoji: '✅', text: 'Safe enough to extend screening intervals to 3–5 years per national guidelines' },
+    ],
+    reassurance: 'No action needed. You are in the lowest possible risk category.',
+    nextTest: 'Recommended next test: in 3–5 years',
+  },
+  Moderate: {
+    color: COLORS.warning,
+    bg: '#FFF8EE',
+    icon: 'alert-circle',
+    tag: 'HPV detected — not type 16 or 18',
+    headline: 'Stay calm — most infections clear on their own',
+    body: 'One of the other 12 high-risk HPV types was detected (e.g. 31, 33, 45…). These can sometimes cause cell changes, but are much less likely to lead to cancer than HPV 16 or 18.',
+    types: [
+      { name: 'HPV 31', risk: 'Moderate', color: COLORS.warning, detail: 'responsible for ~5% of cervical cancers globally' },
+      { name: 'HPV 33', risk: 'Moderate', color: COLORS.warning, detail: 'responsible for ~3% of cervical cancers globally' },
+      { name: 'HPV 45', risk: 'Moderate', color: COLORS.warning, detail: 'responsible for ~8% of cervical cancers globally' },
+      { name: 'HPV 52 / 58 / others', risk: 'Moderate', color: COLORS.warning, detail: 'each individually responsible for <3% of cervical cancers' },
+    ],
+    typesNote: 'ℹ️ Standard tests do not identify which exact subtype was found — only that it is one of the 12 non-16/18 high-risk types. The table above is for general education only.',
+    stats: [
+      { emoji: '📊', text: '~90% of HPV infections clear naturally within 1–2 years (Lancet Oncol.)' },
+      { emoji: '📉', text: 'Risk of precancer (CIN3+) over 10 years: ~2% — about 4× lower than HPV 16/18' },
+      { emoji: '🚫', text: 'This result does NOT mean you have cancer or will develop it' },
+    ],
+    reassurance: 'No urgent clinic visit needed. A repeat test in 12 months is all that is required.',
+    nextTest: 'Recommended: repeat HPV test in 12 months',
+  },
+  High: {
+    color: COLORS.danger,
+    bg: '#FFF0F0',
+    icon: 'alert-circle',
+    tag: 'HPV 16 or HPV 18 detected',
+    headline: 'Important — but this is not a cancer diagnosis',
+    body: 'HPV 16 and 18 are responsible for ~70% of cervical cancers worldwide. However, detecting them does not mean you have cancer. Cervical cancer develops slowly over 10–15 years — early detection gives excellent outcomes.',
+    types: [
+      { name: 'HPV 16', risk: 'Highest', color: COLORS.danger, detail: 'responsible for ~50% of all cervical cancers · strongest link to CIN3+' },
+      { name: 'HPV 18', risk: 'High', color: COLORS.danger, detail: 'responsible for ~20% of all cervical cancers · often causes glandular type (adenocarcinoma)' },
+    ],
+    typesNote: 'ℹ️ Together HPV 16 and 18 account for ~70% of cervical cancers worldwide. This table shows general risk levels — it is not a cancer diagnosis.',
+    stats: [
+      { emoji: '⚠️', text: '10-year risk of precancer (CIN3+): ~17% for HPV16, ~13% for HPV18 — but most women will NOT develop cancer' },
+      { emoji: '🔬', text: 'Early-stage cervical cancer is nearly 100% curable — this is exactly why screening exists' },
+      { emoji: '📋', text: 'A colposcopy is a short, routine outpatient check — not an emergency nor a cancer treatment' },
+    ],
+    reassurance: 'Acting now by booking a follow-up gives you the best possible outcome.',
+    nextTest: 'Recommended: colposcopy referral via 1177 or your gynaecologist',
+  },
+};
+
+const WHATS_NEXT = {
+  Low: {
+    color: COLORS.success,
+    bg: '#E8F5E9',
+    icon: 'checkmark-circle',
+    headline: "You're all clear — here's what's next",
+    subtitle: 'No action needed right now. Just stay on track with your screening schedule.',
+    steps: [
+      { icon: 'calendar', color: COLORS.success, title: 'Note your next screening date', body: 'A negative result is valid for 3\u20135 years. Mark your calendar or wait for your NKCx invitation letter \u2014 no need to retest sooner.' },
+      { icon: 'document-text', color: COLORS.success, title: 'Download your results PDF', body: 'Save your Flora\u2009-\u2009H report to your phone or share it with your GP. It includes your full biomarker panel and lab certification number.' },
+      { icon: 'shield-checkmark', color: COLORS.success, title: 'Check your vaccination status', body: "Haven't had Gardasil\u00ae9? It's worth discussing with your GP \u2014 it protects against HPV 16, 18 and 7 other high-risk types even if you've been exposed before." },
+    ],
+    cta: null,
+  },
+  Moderate: {
+    color: COLORS.warning,
+    bg: '#FFF4E6',
+    icon: 'information-circle',
+    headline: 'Two steps — that\'s all you need to do',
+    subtitle: 'No clinic visit needed. Just stay on schedule.',
+    steps: [
+      { icon: 'calendar', color: COLORS.warning, title: 'Book a repeat HPV test in 12 months', body: 'Schedule your next Flora\u2009-\u2009H test for August 2025. Or set a phone reminder right now so it stays on your radar.' },
+      { icon: 'document-text', color: COLORS.warning, title: 'Download your results PDF', body: 'Save your report. If you see a GP for anything unrelated before your repeat test, hand them this PDF \u2014 they may want to note it in your file.' },
+      { icon: 'medkit', color: COLORS.warning, title: 'Ask your GP about HPV vaccination', body: "If you haven't had Gardasil\u00ae9, it's a good time to ask. It doesn't treat this infection but protects against future HPV types including 16 and 18." },
+    ],
+    cta: null,
+  },
+  High: {
+    color: COLORS.danger,
+    bg: '#FFF0F0',
+    icon: 'alert-circle',
+    headline: 'Here\'s exactly what to do next',
+    subtitle: 'A colposcopy appointment is the one concrete step to take. Here\'s how to get there.',
+    steps: [
+      { icon: 'call', color: COLORS.danger, title: 'Call 1177 or your gynaecologist today', body: 'Do not wait for your next scheduled appointment. Call 1177 or contact your gynaecologist directly and mention HPV 16/18 detection.' },
+      { icon: 'chatbubble-ellipses', color: COLORS.danger, title: 'What to say', body: '\u201cJag har HPV typ 16 eller 18 p\u00e5visat i mitt Flora\u2009-\u2009H test och beh\u00f6ver en remiss till kolposkopi.\u201d\n\nIn English: \u201cI have HPV 16/18 detected and need a colposcopy referral.\u201d' },
+      { icon: 'medkit', color: COLORS.danger, title: 'What to expect at colposcopy', body: 'A painless 15\u201320 min visual exam of the cervix with a magnifying instrument. A small biopsy may be taken. You can drive home afterwards.' },
+      { icon: 'time', color: COLORS.danger, title: 'Timeline', body: 'Colposcopy is typically scheduled within 2\u20134 weeks of referral in Sweden. Pack your test PDF and any previous screening history.' },
+      { icon: 'document-text', color: COLORS.danger, title: 'Bring your results PDF', body: 'Download your Flora\u2009-\u2009H PDF and share it with your doctor at the appointment.' },
+    ],
+    cta: { label: 'Talk to a Navigator', icon: 'chatbubbles' },
+  },
+};
 
 export default function ResultsScreen() {
   const [expandedResult, setExpandedResult] = useState(null);
   const [showNavigatorModal, setShowNavigatorModal] = useState(false);
+  const [whatsNextResult, setWhatsNextResult] = useState(null);
+  const [meaningResult, setMeaningResult] = useState(null);
   const hasResults = testHistory.length > 0;
 
   return (
@@ -77,7 +184,8 @@ export default function ResultsScreen() {
                   <View style={[
                     styles.resultBadge,
                     test.result === 'Normal' && styles.resultBadgeNormal,
-                    test.result === 'Needs Follow-up' && styles.resultBadgeWarning,
+                    test.result === 'Other hrHPV Detected' && styles.resultBadgeWarning,
+                    test.result === 'HPV 16/18 Detected' && styles.resultBadgeDanger,
                   ]}>
                     <Ionicons 
                       name={test.result === 'Normal' ? 'checkmark-circle' : 'alert-circle'} 
@@ -86,6 +194,12 @@ export default function ResultsScreen() {
                     />
                     <Text style={styles.resultBadgeText}>{test.result}</Text>
                   </View>
+                  {test.result === 'HPV 16/18 Detected' && (
+                    <View style={styles.followUpTag}>
+                      <Ionicons name="time-outline" size={12} color={COLORS.danger} />
+                      <Text style={styles.followUpTagText}>Needs Follow-up</Text>
+                    </View>
+                  )}
                   <Text style={styles.resultDate}>
                     {new Date(test.date).toLocaleDateString('en-US', {
                       month: 'long',
@@ -123,30 +237,35 @@ export default function ResultsScreen() {
                         value={test.detailedResults.hpvDNA.hrhpv.value}
                         normal={test.detailedResults.hpvDNA.hrhpv.normal}
                         isNormal={test.detailedResults.hpvDNA.hrhpv.value === 'Not Detected'}
+                        isDanger={test.detailedResults.hpvDNA.hpv16.value === 'Detected' || test.detailedResults.hpvDNA.hpv18.value === 'Detected'}
                       />
                       <BiomarkerRow
                         label="HPV 16 (highest oncogenic risk)"
                         value={test.detailedResults.hpvDNA.hpv16.value}
                         normal={test.detailedResults.hpvDNA.hpv16.normal}
                         isNormal={test.detailedResults.hpvDNA.hpv16.value === 'Not Detected'}
+                        isDanger={true}
                       />
                       <BiomarkerRow
                         label="HPV 18 (second highest risk)"
                         value={test.detailedResults.hpvDNA.hpv18.value}
                         normal={test.detailedResults.hpvDNA.hpv18.normal}
                         isNormal={test.detailedResults.hpvDNA.hpv18.value === 'Not Detected'}
+                        isDanger={true}
                       />
                       <BiomarkerRow
                         label="Other hrHPV (types 31, 33, 35, 39, 45, 51, 52, 56, 58, 59, 66, 68)"
                         value={test.detailedResults.hpvDNA.otherHrHpv.value}
                         normal={test.detailedResults.hpvDNA.otherHrHpv.normal}
                         isNormal={test.detailedResults.hpvDNA.otherHrHpv.value === 'Not Detected'}
+                        isDanger={false}
                       />
                       <BiomarkerRow
                         label="Sample Quality"
                         value={test.detailedResults.hpvDNA.sampleQuality.value}
                         normal={test.detailedResults.hpvDNA.sampleQuality.normal}
                         isNormal={test.detailedResults.hpvDNA.sampleQuality.value === 'Adequate'}
+                        isDanger={false}
                       />
 
                       <RiskScore score={test.detailedResults.hpvDNA.riskScore} />
@@ -173,6 +292,29 @@ export default function ResultsScreen() {
                   <Text style={styles.actionButtonText}>Share</Text>
                 </TouchableOpacity>
               </View>
+              {/* Two action buttons: What this means + What's Next */}
+              {(() => {
+                const score = test.detailedResults?.hpvDNA?.riskScore ?? 'Low';
+                const cfg = WHATS_NEXT[score] ?? WHATS_NEXT.Low;
+                return (
+                  <View style={styles.cardBtnRow}>
+                    <TouchableOpacity
+                      style={[styles.cardBtn, styles.cardBtnOutline, { borderColor: cfg.color }]}
+                      onPress={() => setMeaningResult(test)}
+                    >
+                      <Ionicons name="information-circle-outline" size={16} color={cfg.color} />
+                      <Text style={[styles.cardBtnText, { color: cfg.color }]}>What this means</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.cardBtn, styles.cardBtnFilled, { backgroundColor: cfg.color }]}
+                      onPress={() => setWhatsNextResult(test)}
+                    >
+                      <Ionicons name="arrow-forward-circle" size={16} color={COLORS.white} />
+                      <Text style={[styles.cardBtnText, { color: COLORS.white }]}>What's Next?</Text>
+                    </TouchableOpacity>
+                  </View>
+                );
+              })()}
             </View>
           ))}
         </View>
@@ -253,6 +395,123 @@ export default function ResultsScreen() {
         </View>
       </View>
 
+      {/* ── What This Means Modal ── */}
+      {meaningResult && (() => {
+        const score = meaningResult.detailedResults?.hpvDNA?.riskScore ?? 'Low';
+        const cfg = RESULT_MEANING[score] ?? RESULT_MEANING.Low;
+        return (
+          <Modal visible={!!meaningResult} animationType="slide" presentationStyle="pageSheet">
+            <View style={styles.modalContainer}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>What this means</Text>
+                <TouchableOpacity onPress={() => setMeaningResult(null)}>
+                  <Ionicons name="close" size={28} color={COLORS.text} />
+                </TouchableOpacity>
+              </View>
+              <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
+                {/* Tag + headline */}
+                <View style={[styles.mnTag, { backgroundColor: cfg.bg }]}>
+                  <Ionicons name={cfg.icon} size={18} color={cfg.color} />
+                  <Text style={[styles.mnTagText, { color: cfg.color }]}>{cfg.tag}</Text>
+                </View>
+                <Text style={styles.mnHeadline}>{cfg.headline}</Text>
+                <Text style={styles.mnBody}>{cfg.body}</Text>
+                {/* Stats */}
+                <Text style={styles.mnStatsTitle}>What the research says</Text>
+                {cfg.stats.map((s, i) => (
+                  <View key={i} style={styles.mnStatRow}>
+                    <Text style={styles.mnStatEmoji}>{s.emoji}</Text>
+                    <Text style={styles.mnStatText}>{s.text}</Text>
+                  </View>
+                ))}
+                {/* Detected HPV types breakdown */}
+                {cfg.types && (
+                  <>
+                    <Text style={[styles.mnStatsTitle, { marginTop: 20 }]}>Risk level by HPV type</Text>
+                    {cfg.types.map((t, i) => (
+                      <View key={i} style={[styles.mnTypeRow, { borderLeftColor: t.color }]}>
+                        <View style={styles.mnTypeTop}>
+                          <Text style={[styles.mnTypeName, { color: t.color }]}>{t.name}</Text>
+                          <View style={[styles.mnTypeRiskBadge, { backgroundColor: t.color + '20', borderColor: t.color }]}>
+                            <Text style={[styles.mnTypeRiskText, { color: t.color }]}>{t.risk} risk</Text>
+                          </View>
+                        </View>
+                        <Text style={styles.mnTypeDetail}>{t.detail}</Text>
+                      </View>
+                    ))}
+                    <Text style={styles.mnTypesNote}>{cfg.typesNote}</Text>
+                  </>
+                )}
+                {/* Reassurance box */}
+                <View style={[styles.mnReassure, { borderColor: cfg.color, backgroundColor: cfg.bg }]}>
+                  <Ionicons name="shield-checkmark" size={18} color={cfg.color} />
+                  <Text style={[styles.mnReassureText, { color: cfg.color }]}>{cfg.reassurance}</Text>
+                </View>
+                {/* Next test */}
+                <View style={styles.mnNextTest}>
+                  <Ionicons name="calendar-outline" size={16} color={COLORS.gray} />
+                  <Text style={styles.mnNextTestText}>{cfg.nextTest}</Text>
+                </View>
+                {/* Sources */}
+                <Text style={styles.mnSources}>Sources: WHO (2022), CDC, Lancet Oncology, NKCx Sweden</Text>
+                <View style={{ height: 30 }} />
+              </ScrollView>
+            </View>
+          </Modal>
+        );
+      })()}
+
+      {/* ── What's Next Modal ── */}
+      {whatsNextResult && (() => {
+        const score = whatsNextResult.detailedResults?.hpvDNA?.riskScore ?? 'Low';
+        const cfg = WHATS_NEXT[score] ?? WHATS_NEXT.Low;
+        return (
+          <Modal visible={!!whatsNextResult} animationType="slide" presentationStyle="pageSheet">
+            <View style={styles.modalContainer}>
+              <View style={[styles.modalHeader, { borderBottomColor: '#F0F0F0' }]}>
+                <Text style={styles.modalTitle}>What's Next?</Text>
+                <TouchableOpacity onPress={() => setWhatsNextResult(null)}>
+                  <Ionicons name="close" size={28} color={COLORS.text} />
+                </TouchableOpacity>
+              </View>
+              <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
+                {/* Risk banner */}
+                <View style={[styles.wnBanner, { backgroundColor: cfg.bg }]}>
+                  <Ionicons name={cfg.icon} size={36} color={cfg.color} />
+                  <View style={{ flex: 1, marginLeft: 12 }}>
+                    <Text style={[styles.wnBannerTitle, { color: cfg.color }]}>{cfg.headline}</Text>
+                    <Text style={styles.wnBannerSub}>{cfg.subtitle}</Text>
+                  </View>
+                </View>
+                {/* Steps */}
+                {cfg.steps.map((step, i) => (
+                  <View key={i} style={styles.wnStep}>
+                    <View style={[styles.wnStepNum, { backgroundColor: `${step.color}18` }]}>
+                      <Ionicons name={step.icon} size={20} color={step.color} />
+                    </View>
+                    <View style={styles.wnStepBody}>
+                      <Text style={styles.wnStepTitle}>{step.title}</Text>
+                      <Text style={styles.wnStepText}>{step.body}</Text>
+                    </View>
+                  </View>
+                ))}
+                {/* CTA */}
+                {cfg.cta && (
+                  <TouchableOpacity
+                    style={[styles.wnCta, { backgroundColor: cfg.color }]}
+                    onPress={() => { setWhatsNextResult(null); setShowNavigatorModal(true); }}
+                  >
+                    <Ionicons name={cfg.cta.icon} size={20} color={COLORS.white} />
+                    <Text style={styles.wnCtaText}>{cfg.cta.label}</Text>
+                  </TouchableOpacity>
+                )}
+                <View style={{ height: 30 }} />
+              </ScrollView>
+            </View>
+          </Modal>
+        );
+      })()}
+
       {/* ── Navigator Modal ── */}
       <Modal visible={showNavigatorModal} animationType="slide" presentationStyle="pageSheet">
         <View style={styles.modalContainer}>
@@ -301,7 +560,9 @@ export default function ResultsScreen() {
 }
 
 // Biomarker Row Component - FIXED LAYOUT
-const BiomarkerRow = ({ label, value, normal, isNormal, showBar, currentValue, maxValue }) => (
+const BiomarkerRow = ({ label, value, normal, isNormal, isDanger, showBar, currentValue, maxValue }) => {
+  const abnormalColor = isDanger ? COLORS.danger : COLORS.warning;
+  return (
   <View style={styles.biomarkerRow}>
     <View style={styles.biomarkerMain}>
       <View style={styles.biomarkerHeader}>
@@ -310,15 +571,14 @@ const BiomarkerRow = ({ label, value, normal, isNormal, showBar, currentValue, m
           {isNormal ? (
             <Ionicons name="checkmark-circle" size={22} color={COLORS.success} />
           ) : (
-            <Ionicons name="alert-circle" size={22} color={COLORS.warning} />
+            <Ionicons name="alert-circle" size={22} color={abnormalColor} />
           )}
         </View>
       </View>
       <View style={styles.biomarkerValues}>
-        <Text style={[styles.biomarkerValue, !isNormal && styles.biomarkerValueAbnormal]}>
+        <Text style={[styles.biomarkerValue, !isNormal && { color: abnormalColor }]}>
           {value}
         </Text>
-        <Text style={styles.biomarkerNormal}>Normal: {normal}</Text>
       </View>
       {showBar && (
         <View style={styles.biomarkerBar}>
@@ -331,7 +591,8 @@ const BiomarkerRow = ({ label, value, normal, isNormal, showBar, currentValue, m
       )}
     </View>
   </View>
-);
+  );
+};
 
 // Risk Score Component
 const RiskScore = ({ score }) => {
@@ -513,6 +774,27 @@ const styles = StyleSheet.create({
   resultBadgeWarning: {
     backgroundColor: COLORS.warning,
   },
+  resultBadgeDanger: {
+    backgroundColor: COLORS.danger,
+  },
+  followUpTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 5,
+    alignSelf: 'flex-start',
+    backgroundColor: '#FFF0F0',
+    borderWidth: 1,
+    borderColor: COLORS.danger,
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+  },
+  followUpTagText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.danger,
+  },
   resultBadgeText: {
     color: COLORS.white,
     fontSize: 14,
@@ -606,7 +888,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   biomarkerValueAbnormal: {
-    color: COLORS.warning,
+    color: COLORS.danger,
   },
   biomarkerNormal: {
     fontSize: 12,
@@ -746,5 +1028,235 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'bold',
     marginLeft: 8,
+  },
+  /* What's Next button (inline in result card) */
+  whatsNextBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1.5,
+  },
+  whatsNextBtnText: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  /* What's Next modal */
+  wnBanner: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 20,
+  },
+  wnBannerTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  wnBannerSub: {
+    fontSize: 13,
+    color: COLORS.gray,
+    lineHeight: 19,
+  },
+  wnStep: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 16,
+  },
+  wnStepNum: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+    flexShrink: 0,
+  },
+  wnStepBody: { flex: 1 },
+  wnStepTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.text,
+    marginBottom: 4,
+  },
+  wnStepText: {
+    fontSize: 13,
+    color: COLORS.gray,
+    lineHeight: 19,
+  },
+  wnCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 15,
+    borderRadius: 14,
+    marginTop: 8,
+  },
+  wnCtaText: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  /* Two-button row on result card */
+  cardBtnRow: {
+    flexDirection: 'column',
+    gap: 10,
+    marginTop: 12,
+  },
+  cardBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 11,
+    paddingHorizontal: 8,
+    borderRadius: 12,
+  },
+  cardBtnOutline: {
+    borderWidth: 1.5,
+    backgroundColor: 'transparent',
+  },
+  cardBtnFilled: {
+    borderWidth: 0,
+  },
+  cardBtnText: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  /* What This Means modal */
+  mnTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    marginBottom: 14,
+  },
+  mnTagText: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  mnHeadline: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: COLORS.text,
+    marginBottom: 8,
+    lineHeight: 26,
+  },
+  mnBody: {
+    fontSize: 14,
+    color: COLORS.text,
+    lineHeight: 21,
+    marginBottom: 20,
+  },
+  mnStatsTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.gray,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 10,
+  },
+  mnStatRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    marginBottom: 10,
+  },
+  mnStatEmoji: {
+    fontSize: 16,
+    lineHeight: 22,
+    flexShrink: 0,
+  },
+  mnStatText: {
+    flex: 1,
+    fontSize: 13,
+    color: COLORS.text,
+    lineHeight: 20,
+  },
+  mnReassure: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    borderWidth: 1.5,
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 18,
+    marginBottom: 12,
+  },
+  mnReassureText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 19,
+  },
+  mnNextTest: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: COLORS.lightGray,
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 16,
+  },
+  mnNextTestText: {
+    fontSize: 13,
+    color: COLORS.gray,
+    fontWeight: '600',
+    flex: 1,
+  },
+  mnSources: {
+    fontSize: 11,
+    color: COLORS.gray,
+    fontStyle: 'italic',
+    textAlign: 'center',
+  },
+  mnTypeRow: {
+    borderLeftWidth: 3,
+    paddingLeft: 12,
+    paddingVertical: 8,
+    marginBottom: 10,
+    backgroundColor: COLORS.lightGray,
+    borderRadius: 8,
+  },
+  mnTypeTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  mnTypeName: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  mnTypeRiskBadge: {
+    borderWidth: 1,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  mnTypeRiskText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  mnTypeDetail: {
+    fontSize: 12,
+    color: COLORS.gray,
+    lineHeight: 17,
+  },
+  mnTypesNote: {
+    fontSize: 12,
+    color: COLORS.gray,
+    fontStyle: 'italic',
+    marginBottom: 16,
+    lineHeight: 17,
   },
 });

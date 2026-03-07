@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { Platform } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Import screens
 import HomeScreen from './screens/HomeScreen';
@@ -23,9 +22,12 @@ const COLORS = {
   gray: '#A0AEC0',
 };
 
-export default function App() {
+function AppNavigator() {
+  const insets = useSafeAreaInsets();
+  // Respect la barre de navigation système (boutons ou gestes Android/iOS)
+  const bottomPadding = insets.bottom > 0 ? insets.bottom : 8;
+
   return (
-    <SafeAreaProvider>
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
@@ -52,8 +54,9 @@ export default function App() {
             backgroundColor: COLORS.white,
             borderTopWidth: 1,
             borderTopColor: '#E2E8F0',
-            paddingBottom: Platform.OS === 'ios' ? 20 : 8,
-            paddingTop: 8,
+            paddingTop: 6,
+            paddingBottom: bottomPadding,
+            height: 56 + bottomPadding,
             elevation: 8,
             shadowColor: '#000',
             shadowOffset: { width: 0, height: -2 },
@@ -63,7 +66,7 @@ export default function App() {
           tabBarLabelStyle: {
             fontSize: 11,
             fontWeight: '600',
-            marginBottom: Platform.OS === 'ios' ? 0 : 4,
+            marginTop: 2,
           },
           headerStyle: {
             backgroundColor: '#9B7BB3',
@@ -79,33 +82,40 @@ export default function App() {
           tabBarHideOnKeyboard: true,
         })}
       >
-        <Tab.Screen 
-          name="Flora - H" 
+        <Tab.Screen
+          name="Flora - H"
           component={HomeScreen}
           options={{ title: 'Flora - H', tabBarLabel: 'Home' }}
         />
-        <Tab.Screen 
-          name="My Kit" 
+        <Tab.Screen
+          name="My Kit"
           component={KitScreen}
           options={{ title: 'My Kit' }}
         />
-        <Tab.Screen 
-          name="Results" 
+        <Tab.Screen
+          name="Results"
           component={ResultsScreen}
           options={{ title: 'Results' }}
         />
-        <Tab.Screen 
-          name="Learn" 
+        <Tab.Screen
+          name="Learn"
           component={LearnScreen}
           options={{ title: 'Learn' }}
         />
-        <Tab.Screen 
-          name="Profile" 
+        <Tab.Screen
+          name="Profile"
           component={ProfileScreen}
           options={{ title: 'Profile' }}
         />
       </Tab.Navigator>
     </NavigationContainer>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AppNavigator />
     </SafeAreaProvider>
   );
 }

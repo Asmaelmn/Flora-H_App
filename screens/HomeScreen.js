@@ -393,10 +393,9 @@ const styles = StyleSheet.create({
     marginTop: 16,
     borderRadius: 24,
     paddingHorizontal: 20,
-    paddingVertical: 22,
+    paddingVertical: 16,
     overflow: 'hidden',
     position: 'relative',
-    minHeight: 110,
   },
   heroCircle1: {
     position: 'absolute', width: 200, height: 200, borderRadius: 100,

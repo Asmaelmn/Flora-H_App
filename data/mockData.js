@@ -97,38 +97,37 @@ export const testHistory = [
   },
   {
     id: 2,
-    date: '2025-02-10',
+    date: '2024-08-20',
     type: 'HPV Menstrual Pad Test',
-    result: 'Normal',
+    result: 'Other hrHPV Detected',
     status: 'completed',
-    summary: 'All 14 high-risk HPV types not detected. Sample quality optimal.',
+    summary: 'High-risk HPV detected (not type 16 or 18). Most infections clear naturally — a repeat test in 12 months is recommended.',
     detailedResults: {
       hpvDNA: {
-        hrhpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hrhpv: { value: 'Detected', normal: 'Not Detected', unit: '' },
         hpv16: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
         hpv18: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
-        otherHrHpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        otherHrHpv: { value: 'Detected', normal: 'Not Detected', unit: '' },
         sampleQuality: { value: 'Adequate', normal: 'Adequate', unit: '' },
-        riskScore: 'Low'
+        riskScore: 'Moderate'
       }
     }
   },
   {
     id: 3,
-    date: '2024-08-20',
+    date: '2024-02-05',
     type: 'HPV Menstrual Pad Test',
-    result: 'Needs Follow-up',
+    result: 'HPV 16/18 Detected',
     status: 'completed',
-    summary: 'High-risk HPV Type 16 DNA detected in menstrual blood. Follow-up colposcopy performed – no CIN lesions found.',
+    summary: 'HPV types 16 and 18 detected in menstrual blood sample. Colposcopy referral recommended.',
     detailedResults: {
       hpvDNA: {
         hrhpv: { value: 'Detected', normal: 'Not Detected', unit: '' },
         hpv16: { value: 'Detected', normal: 'Not Detected', unit: '' },
-        hpv18: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
+        hpv18: { value: 'Detected', normal: 'Not Detected', unit: '' },
         otherHrHpv: { value: 'Not Detected', normal: 'Not Detected', unit: '' },
         sampleQuality: { value: 'Adequate', normal: 'Adequate', unit: '' },
-        riskScore: 'Moderate',
-        followUp: 'Colposcopy performed – no CIN lesions detected. Repeat HPV test in 12 months.'
+        riskScore: 'High'
       }
     }
   }
