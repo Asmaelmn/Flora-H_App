@@ -8,7 +8,7 @@ Built at the HealthXHer hackathon 2026 in Stockholm.
 
 ## Live demo
 
-[flora-h.vercel.app](https://flora-h.vercel.app) — the same app, exported to the web. It is a phone app, so it looks best in a narrow window.
+The app is exported to the web with `npm run build:web` and deploys as a static site (`vercel.json` is in the repository). It is a phone app, so it looks best in a narrow window.
 
 ## The problem
 
