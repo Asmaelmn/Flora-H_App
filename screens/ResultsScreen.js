@@ -310,7 +310,7 @@ export default function ResultsScreen() {
                       onPress={() => setWhatsNextResult(test)}
                     >
                       <Ionicons name="arrow-forward-circle" size={16} color={COLORS.white} />
-                      <Text style={[styles.cardBtnText, { color: COLORS.white }]}>What's Next?</Text>
+                      <Text style={[styles.cardBtnText, { color: COLORS.white }]}>What&apos;s Next?</Text>
                     </TouchableOpacity>
                   </View>
                 );
@@ -469,7 +469,7 @@ export default function ResultsScreen() {
           <Modal visible={!!whatsNextResult} animationType="slide" presentationStyle="pageSheet">
             <View style={styles.modalContainer}>
               <View style={[styles.modalHeader, { borderBottomColor: '#F0F0F0' }]}>
-                <Text style={styles.modalTitle}>What's Next?</Text>
+                <Text style={styles.modalTitle}>What&apos;s Next?</Text>
                 <TouchableOpacity onPress={() => setWhatsNextResult(null)}>
                   <Ionicons name="close" size={28} color={COLORS.text} />
                 </TouchableOpacity>

@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import DemoBanner from './components/DemoBanner';
 
 // Import screens
 import HomeScreen from './screens/HomeScreen';
@@ -115,7 +117,10 @@ function AppNavigator() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <AppNavigator />
+      <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.primary }} edges={['top']}>
+        <DemoBanner />
+        <AppNavigator />
+      </SafeAreaView>
     </SafeAreaProvider>
   );
 }

@@ -191,7 +191,7 @@ export default function KitScreen() {
             <Ionicons name="heart" size={28} color={COLORS.white} />
           </View>
           <View style={styles.reassuranceContent}>
-            <Text style={styles.reassuranceTitle}>You've Got This! 💪</Text>
+            <Text style={styles.reassuranceTitle}>You&apos;ve Got This! 💪</Text>
             <Text style={styles.reassuranceText}>
               Simple and painless. Thousands complete this successfully every day.
             </Text>

@@ -1,3 +1,18 @@
+/**
+ * Demo data for Flora - H.
+ *
+ * Everything here is invented: no real person, kit, laboratory or test result.
+ * Dates are built relative to today so the demo never shows a sample that was
+ * sent to the lab last year, or a countdown that has already run out.
+ */
+
+/** An ISO date string, `offset` days from today. */
+function daysFromToday(offset) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
 export const COLORS = {
   primary: '#9B7BB3',
   primaryLight: '#F2ECF8',
@@ -42,34 +57,34 @@ export const userProfile = {
       exercise: 'Regular (3x/week)'
     },
     previousScreening: {
-      lastDate: '2023-08-15',
+      lastDate: daysFromToday(-500),
       result: 'Normal',
       frequency: 'Annual'
     },
     riskScore: 'Moderate', // Low, Moderate, High
   },
-  nextScreeningDate: '2026-05-15',
+  nextScreeningDate: daysFromToday(83),
   language: 'en', // en, fr, es, ar, zh
 };
 
 export const currentKit = {
   id: 'KIT-2026-001234',
   status: 'processing', // not_registered, registered, collected, shipped, processing, completed
-  registeredDate: '2026-02-10',
-  collectedDate: '2026-02-12',
-  shippedDate: '2026-02-13',
-  receivedByLabDate: '2026-02-14',
-  estimatedResultsDate: '2026-02-20',
+  registeredDate: daysFromToday(-10),
+  collectedDate: daysFromToday(-8),
+  shippedDate: daysFromToday(-7),
+  receivedByLabDate: daysFromToday(-6),
+  estimatedResultsDate: daysFromToday(3),
   type: 'HPV Menstrual Pad Test',
   testsIncluded: ['hrHPV DNA Detection', 'HPV 16/18 Genotyping', 'Sample Quality Control'],
   trackingNumber: 'POSTNORD-9876543210',
 };
 
 export const trackingSteps = [
-  { id: 1, label: 'Kit Registered', status: 'completed', date: '2026-02-10', time: '09:23 AM' },
-  { id: 2, label: 'Sample Collected', status: 'completed', date: '2026-02-12', time: '02:15 PM' },
-  { id: 3, label: 'Shipped to Lab', status: 'completed', date: '2026-02-13', time: '10:47 AM' },
-  { id: 4, label: 'Lab Processing', status: 'active', date: '2026-02-14', time: '08:30 AM' },
+  { id: 1, label: 'Kit Registered', status: 'completed', date: daysFromToday(-10), time: '09:23 AM' },
+  { id: 2, label: 'Sample Collected', status: 'completed', date: daysFromToday(-8), time: '02:15 PM' },
+  { id: 3, label: 'Shipped to Lab', status: 'completed', date: daysFromToday(-7), time: '10:47 AM' },
+  { id: 4, label: 'Lab Processing', status: 'active', date: daysFromToday(-6), time: '08:30 AM' },
   { id: 5, label: 'Results Ready', status: 'pending', date: 'Est. Feb 20', time: '' },
 ];
 
@@ -79,7 +94,7 @@ export const trackingSteps = [
 export const testHistory = [
   {
     id: 1,
-    date: '2025-08-15',
+    date: daysFromToday(-500),
     type: 'HPV Menstrual Pad Test',
     result: 'Normal',
     status: 'completed',
@@ -97,7 +112,7 @@ export const testHistory = [
   },
   {
     id: 2,
-    date: '2024-08-20',
+    date: daysFromToday(-860),
     type: 'HPV Menstrual Pad Test',
     result: 'Other hrHPV Detected',
     status: 'completed',
@@ -115,7 +130,7 @@ export const testHistory = [
   },
   {
     id: 3,
-    date: '2024-02-05',
+    date: daysFromToday(-1050),
     type: 'HPV Menstrual Pad Test',
     result: 'HPV 16/18 Detected',
     status: 'completed',

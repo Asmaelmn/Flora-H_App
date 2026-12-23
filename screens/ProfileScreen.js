@@ -15,7 +15,6 @@ import { COLORS, userProfile } from '../data/mockData';
 
 export default function ProfileScreen() {
   const [showEditModal, setShowEditModal] = useState(false);
-  const [profileImage, setProfileImage] = useState(null);
 
   // Personal
   const [editName, setEditName] = useState(userProfile.name);
